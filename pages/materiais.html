@@ -4,240 +4,129 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Materiais — Referências do Curso · FLOW</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/flow.css">
 <style>
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-  .breadcrumb a { color: var(--muted); transition: color 0.2s; }
-  .breadcrumb a:hover { color: var(--text); }
-  .breadcrumb .sep { color: var(--border); }
-  .breadcrumb .current { color: var(--accent); }
+  .content-block { margin-bottom: 64px; }
+  .content-block h2 { font-family: 'Playfair Display', serif; font-size: clamp(22px, 3vw, 30px); color: var(--purple); margin-bottom: 14px; }
+  .content-block h2 em { font-style: italic; color: var(--coral); }
+  .content-block p { font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 12px; max-width: 680px; }
 
-  .content-block {
-    margin-bottom: 64px;
-  }
+  .pdf-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
 
-  .content-block h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(22px, 3vw, 30px);
-    margin-bottom: 16px;
-    line-height: 1.2;
-  }
-
-  .content-block h2 em { font-style: italic; color: var(--accent); }
-
-  .content-block p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.75;
-    margin-bottom: 12px;
-    max-width: 680px;
-  }
-
-  .pdf-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 24px;
-  }
-
-  /* Large PDF card variant */
   .pdf-card-lg {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 24px;
+    padding: 22px 24px;
     display: flex;
     align-items: center;
     gap: 20px;
-    transition: border-color 0.2s;
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s;
+    transition: box-shadow 0.2s;
   }
+  .pdf-card-lg:hover { box-shadow: 0 4px 20px rgba(92,45,142,0.08); }
 
-  .pdf-card-lg.visible { opacity: 1; transform: none; }
-  .pdf-card-lg:hover { border-color: #3a3a48; }
+  .pdf-icon-lg { flex-shrink:0; width:52px; height:52px; background:rgba(244,131,106,0.1); border:1px solid rgba(244,131,106,0.3); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; letter-spacing:0.08em; color:var(--coral); }
 
-  .pdf-card-lg .pdf-icon-lg {
-    flex-shrink: 0;
-    width: 52px;
-    height: 52px;
-    background: rgba(200, 169, 110, 0.1);
-    border: 1px solid rgba(200, 169, 110, 0.2);
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-  }
+  .pdf-info { flex:1; min-width:0; }
+  .pdf-info-title { font-size:15px; font-weight:700; color:var(--text); margin-bottom:3px; }
+  .pdf-info-desc { font-size:13px; color:var(--muted); margin-bottom:5px; line-height:1.5; }
+  .pdf-info-meta { display:flex; gap:12px; }
+  .pdf-info-filename { font-family:monospace; font-size:10px; color:var(--muted); }
+  .pdf-info-size { font-size:11px; font-weight:700; color:var(--muted); }
 
-  .pdf-card-lg .pdf-info { flex: 1; min-width: 0; }
+  .method-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+  .method-card { background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius); padding:24px; }
+  .method-card-lbl { font-size:10px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:var(--coral); margin-bottom:10px; }
+  .method-card h3 { font-family:'Playfair Display',serif; font-size:20px; color:var(--purple); margin-bottom:10px; }
+  .method-card p { font-size:13px; color:var(--muted); line-height:1.7; margin:0; }
 
-  .pdf-card-lg .pdf-info-title {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
+  .slide-thumbs { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+  .slide-thumb { border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); transition:box-shadow 0.2s,transform 0.2s; cursor:pointer; }
+  .slide-thumb:hover { box-shadow:0 8px 28px rgba(92,45,142,0.12); transform:translateY(-2px); }
+  .slide-thumb img { width:100%; display:block; }
+  .slide-thumb-cap { background:var(--surface); padding:12px 16px; font-size:13px; font-weight:700; color:var(--purple); border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .slide-thumb-cap span { font-size:11px; font-weight:600; color:var(--muted); }
 
-  .pdf-card-lg .pdf-info-desc {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 6px;
-    line-height: 1.5;
-  }
-
-  .pdf-card-lg .pdf-info-meta {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-  }
-
-  .pdf-card-lg .pdf-info-filename {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-  }
-
-  .pdf-card-lg .pdf-info-size {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    color: var(--muted);
-  }
-
-  .pdf-card-lg .pdf-actions {
-    flex-shrink: 0;
-    display: flex;
-    gap: 8px;
-  }
-
-  /* Methodology cards */
-  .method-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 24px;
-  }
-
-  .method-card {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px;
-  }
-
-  .method-card-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 12px;
-  }
-
-  .method-card h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 20px;
-    margin-bottom: 12px;
-  }
-
-  .method-card p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin: 0;
-  }
-
-  @media (max-width: 768px) {
-    .pdf-card-lg { flex-wrap: wrap; }
-    .pdf-card-lg .pdf-actions { width: 100%; }
-    .method-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width:768px) { .method-grid { grid-template-columns:1fr; } .slide-thumbs { grid-template-columns:1fr; } .pdf-card-lg { flex-wrap:wrap; } }
 </style>
 </head>
 <body data-page="materiais">
 
-<!-- NAVIGATION -->
 <nav class="site-nav">
-  <a class="nav-logo" href="../index.html">FLOW</a>
+  <a class="nav-logo" href="../index.html">F.L.O.W.</a>
   <div class="nav-links">
-    <a href="../index.html#jornada" data-page="home">Jornada</a>
-    <a href="grupos.html" data-page="grupos">Grupos</a>
-    <a href="../mbti_grupo.html" data-page="mbti">Personalidades</a>
-    <a href="materiais.html" data-page="materiais" class="active">Materiais</a>
+    <a href="../index.html#o-time">O Time</a>
+    <a href="../index.html#metodologia">Metodologia</a>
+    <a href="../index.html#jornada">Jornada</a>
+    <a href="materiais.html" class="active">Materiais</a>
   </div>
   <button class="nav-hamburger" aria-label="Menu" aria-expanded="false">☰</button>
 </nav>
 <div class="nav-mobile">
-  <a href="../index.html#jornada" data-page="home">Jornada</a>
-  <a href="grupos.html" data-page="grupos">Grupos</a>
-  <a href="../mbti_grupo.html" data-page="mbti">Personalidades</a>
-  <a href="materiais.html" data-page="materiais" class="active">Materiais</a>
+  <a href="../index.html#o-time">O Time</a>
+  <a href="../index.html#metodologia">Metodologia</a>
+  <a href="../index.html#jornada">Jornada</a>
+  <a href="materiais.html" class="active">Materiais</a>
 </div>
 
 <div class="container" style="padding-top: 48px;">
 
-  <!-- BREADCRUMB -->
   <div class="breadcrumb">
     <a href="../index.html">Flow</a>
     <span class="sep">·</span>
     <span class="current">Materiais</span>
   </div>
 
-  <!-- PAGE HERO -->
   <div class="page-hero">
     <div class="mono">Materiais</div>
-    <h1>Referências e <em style="font-style:italic; color:var(--accent)">Recursos</em></h1>
-    <p>Todos os materiais utilizados durante o curso FLOW — conteúdo programático dos dois dias, frameworks de referência e ferramentas de análise.</p>
+    <h1>Referências e <em style="color:var(--coral)">Recursos</em></h1>
+    <p>Todos os materiais utilizados durante os encontros do programa FLOW — apresentações, frameworks de análise e ferramentas de diagnóstico.</p>
   </div>
 
-  <!-- COURSE PDFS -->
+  <!-- Slide decks -->
   <div class="content-block">
-    <div class="mono" style="margin-bottom:16px;">Conteúdo Programático</div>
-    <h2>Materiais dos <em>Dois Dias</em></h2>
-    <p>Os PDFs abaixo são os materiais principais do programa, cobrindo toda a metodologia FLOW, o framework CP2B e os exercícios de cadeia de valor.</p>
+    <div class="mono" style="margin-bottom:12px;">Apresentações das Aulas</div>
+    <h2>Slides dos <em>Encontros</em></h2>
+    <p>As apresentações completas de cada encontro, disponíveis para consulta e download.</p>
+    <div class="slide-thumbs">
+      <div class="slide-thumb lightbox-trigger">
+        <img src="../assets/img/slide_dia1_capa.png" alt="Slides Dia 1">
+        <div class="slide-thumb-cap">Dia 1 · Masterclass + Identidade <span>46 slides</span></div>
+      </div>
+      <div class="slide-thumb lightbox-trigger">
+        <img src="../assets/img/slide_dia2_capa.png" alt="Slides Dia 2">
+        <div class="slide-thumb-cap">Dia 2 · Foundation: Problema <span>21 slides</span></div>
+      </div>
+    </div>
+  </div>
 
+  <hr class="divider">
+
+  <!-- Course PDFs -->
+  <div class="content-block">
+    <div class="mono" style="margin-bottom:12px;">Conteúdo Programático</div>
+    <h2>Materiais dos <em>Dois Encontros</em></h2>
+    <p>Os PDFs completos com todo o conteúdo das aulas — metodologia, exercícios e frameworks utilizados.</p>
     <div class="pdf-list">
-      <div class="pdf-card-lg">
+      <div class="pdf-card-lg reveal">
         <div class="pdf-icon-lg">PDF</div>
         <div class="pdf-info">
           <div class="pdf-info-title">Conteúdo FLOW — Dia 1</div>
-          <div class="pdf-info-desc">Introdução ao programa, fundamentos da metodologia e primeiros exercícios de diagnóstico.</div>
-          <div class="pdf-info-meta">
-            <span class="pdf-info-filename">FLOW_CP2B_D1.pdf</span>
-            <span class="pdf-info-size">4.8 MB</span>
-          </div>
+          <div class="pdf-info-desc">Introdução ao programa, fundamentos da metodologia e primeiros exercícios de diagnóstico. 46 slides.</div>
+          <div class="pdf-info-meta"><span class="pdf-info-filename">FLOW_CP2B_D1.pdf</span><span class="pdf-info-size">4.8 MB</span></div>
         </div>
         <div class="pdf-actions">
           <a class="btn btn-primary" href="../pdfs/curso/FLOW_CP2B_D1.pdf" target="_blank">Abrir</a>
           <a class="btn btn-ghost" href="../pdfs/curso/FLOW_CP2B_D1.pdf" download>Baixar</a>
         </div>
       </div>
-
-      <div class="pdf-card-lg">
+      <div class="pdf-card-lg reveal">
         <div class="pdf-icon-lg">PDF</div>
         <div class="pdf-info">
           <div class="pdf-info-title">Conteúdo do Curso — Dia 2</div>
-          <div class="pdf-info-desc">Aprofundamento da metodologia CP2B, análise de cadeia de valor e elaboração de propostas.</div>
-          <div class="pdf-info-meta">
-            <span class="pdf-info-filename">Ki_Conteudo_CP2B_D2.pdf</span>
-            <span class="pdf-info-size">6.0 MB</span>
-          </div>
+          <div class="pdf-info-desc">Identidade do founder-pesquisador, framework Micro/Médio/Macro e exercícios de problema. 21 slides.</div>
+          <div class="pdf-info-meta"><span class="pdf-info-filename">Ki_Conteudo_CP2B_D2.pdf</span><span class="pdf-info-size">6.0 MB</span></div>
         </div>
         <div class="pdf-actions">
           <a class="btn btn-primary" href="../pdfs/curso/Ki_Conteudo_CP2B_D2.pdf" target="_blank">Abrir</a>
@@ -249,54 +138,42 @@
 
   <hr class="divider">
 
-  <!-- REFERENCE PDFS -->
+  <!-- Reference PDFs -->
   <div class="content-block">
-    <div class="mono" style="margin-bottom:16px;">Ferramentas de Análise</div>
+    <div class="mono" style="margin-bottom:12px;">Ferramentas de Análise</div>
     <h2>Frameworks e <em>Referências</em></h2>
-    <p>Materiais de apoio utilizados nos exercícios práticos — cadeia de valor, mapeamento de problemas e o framework CP2B.</p>
-
+    <p>Materiais de apoio para os exercícios práticos — cadeia de valor, CP2B e mapeamento de problemas.</p>
     <div class="pdf-list">
-      <div class="pdf-card-lg">
+      <div class="pdf-card-lg reveal">
         <div class="pdf-icon-lg">PDF</div>
         <div class="pdf-info">
           <div class="pdf-info-title">Cadeia de Valor</div>
-          <div class="pdf-info-desc">Framework de análise da cadeia de valor utilizado para identificar oportunidades e problemas.</div>
-          <div class="pdf-info-meta">
-            <span class="pdf-info-filename">CADEIA_DE_VALOR.pdf</span>
-            <span class="pdf-info-size">113 KB</span>
-          </div>
+          <div class="pdf-info-desc">Framework de análise da cadeia de valor em 5 estágios: Resíduo → Logística → Produção → Distribuição → Uso Final.</div>
+          <div class="pdf-info-meta"><span class="pdf-info-filename">CADEIA_DE_VALOR.pdf</span><span class="pdf-info-size">113 KB</span></div>
         </div>
         <div class="pdf-actions">
           <a class="btn btn-primary" href="../pdfs/curso/CADEIA_DE_VALOR.pdf" target="_blank">Abrir</a>
           <button class="btn btn-ghost" data-pdf-embed="../pdfs/curso/CADEIA_DE_VALOR.pdf">Visualizar</button>
         </div>
       </div>
-
-      <div class="pdf-card-lg">
+      <div class="pdf-card-lg reveal">
         <div class="pdf-icon-lg">PDF</div>
         <div class="pdf-info">
           <div class="pdf-info-title">CP2B — Cadeia 2B</div>
-          <div class="pdf-info-desc">Estrutura metodológica CP2B aplicada à análise de cadeias de produção.</div>
-          <div class="pdf-info-meta">
-            <span class="pdf-info-filename">CP2B_Cadeia_2B.pdf</span>
-            <span class="pdf-info-size">103 KB</span>
-          </div>
+          <div class="pdf-info-desc">Metodologia de análise CP2B aplicada a cadeias de produção — estrutura para identificar oportunidades de diferenciação.</div>
+          <div class="pdf-info-meta"><span class="pdf-info-filename">CP2B_Cadeia_2B.pdf</span><span class="pdf-info-size">103 KB</span></div>
         </div>
         <div class="pdf-actions">
           <a class="btn btn-primary" href="../pdfs/curso/CP2B_Cadeia_2B.pdf" target="_blank">Abrir</a>
           <button class="btn btn-ghost" data-pdf-embed="../pdfs/curso/CP2B_Cadeia_2B.pdf">Visualizar</button>
         </div>
       </div>
-
-      <div class="pdf-card-lg">
+      <div class="pdf-card-lg reveal">
         <div class="pdf-icon-lg">PDF</div>
         <div class="pdf-info">
           <div class="pdf-info-title">Problema Localizado na Cadeia de Produção</div>
-          <div class="pdf-info-desc">Guia para identificar e descrever problemas dentro de uma cadeia de produção específica.</div>
-          <div class="pdf-info-meta">
-            <span class="pdf-info-filename">PROBLEMA_LOCALIZADO_NA_CADEIA_DE_PRODUCAO.pdf</span>
-            <span class="pdf-info-size">39 KB</span>
-          </div>
+          <div class="pdf-info-desc">Guia para identificar e descrever problemas localizados dentro de uma cadeia de produção específica.</div>
+          <div class="pdf-info-meta"><span class="pdf-info-filename">PROBLEMA_LOCALIZADO_NA_CADEIA_DE_PRODUCAO.pdf</span><span class="pdf-info-size">39 KB</span></div>
         </div>
         <div class="pdf-actions">
           <a class="btn btn-primary" href="../pdfs/curso/PROBLEMA_LOCALIZADO_NA_CADEIA_DE_PRODUCAO.pdf" target="_blank">Abrir</a>
@@ -308,44 +185,34 @@
 
   <hr class="divider">
 
-  <!-- METHODOLOGY CARDS -->
+  <!-- Methodology -->
   <div class="content-block">
-    <div class="mono" style="margin-bottom:16px;">Sobre a Metodologia</div>
-    <h2>FLOW e <em>CP2B</em></h2>
-
+    <div class="mono" style="margin-bottom:12px;">Sobre a Metodologia</div>
+    <h2>FLOW, Ki e <em>CP2B</em></h2>
     <div class="method-grid">
-      <div class="method-card">
-        <div class="method-card-label">Programa</div>
+      <div class="method-card reveal">
+        <div class="method-card-lbl">Programa</div>
         <h3>FLOW</h3>
-        <p>
-          FLOW é um programa de empreendedorismo facilitado por Karina, projetado para desenvolver a capacidade de diagnóstico e resolução de problemas em contextos empresariais reais. Combina autoconhecimento, ferramentas analíticas e dinâmicas colaborativas.
-        </p>
+        <p>Empreendedorismo para Pesquisadores — uma jornada estruturada de 10 módulos para transformar pesquisa científica em impacto de mercado. Do problema ao pitch.</p>
       </div>
-      <div class="method-card">
-        <div class="method-card-label">Framework</div>
+      <div class="method-card reveal">
+        <div class="method-card-lbl">Organização</div>
+        <h3>Ki</h3>
+        <p>"Tudo que flui, cresce." — a Ki é a organização facilitadora do programa FLOW, com Karina como instrutora principal.</p>
+      </div>
+      <div class="method-card reveal">
+        <div class="method-card-lbl">Framework</div>
         <h3>CP2B</h3>
-        <p>
-          CP2B (Cadeia de Produção 2B) é a metodologia de análise central do curso. Oferece um modelo estruturado para mapear cadeias de produção, identificar gargalos e formular problemas de forma acionável — base para qualquer proposta de solução com impacto.
-        </p>
+        <p>Cadeia de Produção 2B — modelo estruturado para mapear cadeias de produção, identificar gargalos e formular problemas de forma acionável.</p>
       </div>
-      <div class="method-card">
-        <div class="method-card-label">Ferramenta</div>
+      <div class="method-card reveal">
+        <div class="method-card-lbl">Ferramenta</div>
         <h3>Miro</h3>
-        <p>
-          O Miro foi a plataforma colaborativa de trabalho do grupo. Cada participante criou seu board individual de problema, e as dinâmicas coletivas — check-in emocional, mapeamento de cadeia — foram realizadas em quadros compartilhados.
-        </p>
-      </div>
-      <div class="method-card">
-        <div class="method-card-label">Análise</div>
-        <h3>MBTI</h3>
-        <p>
-          O perfil MBTI do grupo foi levantado para entender as dinâmicas coletivas — como o grupo toma decisões, processa informação e se relaciona. 17 participantes, 8 tipos distintos, com predomínio ENFJ.
-        </p>
+        <p>Plataforma de colaboração visual usada para todos os exercícios práticos — dos boards de feelings ao mapeamento individual de problemas.</p>
       </div>
     </div>
   </div>
 
-  <!-- BOTTOM NAV -->
   <div style="display:flex; justify-content:space-between; align-items:center; padding:32px 0 80px; border-top:1px solid var(--border);">
     <a href="../index.html" class="btn btn-ghost">← Voltar ao Início</a>
     <a href="../mbti_grupo.html" class="btn btn-outline">Ver Análise MBTI →</a>
@@ -353,19 +220,23 @@
 
 </div>
 
-<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="inner">
-      <div class="footer-brand">FLOW</div>
-      <div class="footer-meta">
-        Curso de Empreendedorismo · Karina<br>
-        5 Materiais · CP2B · Cadeia de Valor
-      </div>
+      <div class="footer-brand">F.L.O.W.</div>
+      <div class="footer-tagline">Empreendedorismo para Pesquisadores · <strong>Ki</strong></div>
     </div>
   </div>
 </footer>
 
 <script src="../assets/js/flow.js"></script>
+<script>
+  (function() {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  })();
+</script>
 </body>
 </html>

@@ -1,39 +1,44 @@
 /* ============================================================
-   FLOW — Shared Design System
-   Tokens extracted from mbti_grupo.html
+   FLOW — Ki Brand Design System · Light Mode
    ============================================================ */
 
 /* 1. DESIGN TOKENS */
 :root {
-  --bg: #0d0d0f;
-  --surface: #16161a;
-  --surface2: #1e1e24;
-  --border: #2a2a35;
-  --accent: #c8a96e;
-  --accent2: #7eb8c8;
-  --accent3: #c87e9a;
-  --text: #e8e8f0;
-  --muted: #888899;
-  --day1: #7eb8c8;
-  --day2: #c8a96e;
+  /* Ki Brand Colors */
+  --purple:   #5C2D8E;
+  --coral:    #F4836A;
+  --lime:     #C8D93F;
+  --cream:    #F5EEE0;
+
+  /* Surfaces */
+  --bg:       #F5EEE0;
+  --surface:  #FFFFFF;
+  --surface2: #FAF6EE;
+  --border:   #E8E0D0;
+
+  /* Text */
+  --text:     #1E1020;
+  --muted:    #7A6B8A;
+
+  /* Semantic aliases */
+  --accent:   var(--coral);
+  --accent2:  var(--purple);
+  --accent3:  var(--lime);
+
   --nav-height: 64px;
-  --radius: 12px;
-  --radius-sm: 8px;
+  --radius:     14px;
+  --radius-sm:  8px;
 }
 
 /* 2. RESET & BASE */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Nunito', sans-serif;
   min-height: 100vh;
-  background-image:
-    radial-gradient(ellipse at 20% 10%, #1a1a2e 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 90%, #1a1220 0%, transparent 50%);
 }
 
 a { color: inherit; text-decoration: none; }
@@ -41,23 +46,25 @@ img { display: block; max-width: 100%; }
 
 /* 3. TYPOGRAPHY */
 .display {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Playfair Display', serif;
   line-height: 1.1;
 }
-.display em { font-style: italic; color: var(--accent); }
+.display em { font-style: italic; color: var(--coral); }
 
 .mono {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Nunito', sans-serif;
   font-size: 11px;
-  letter-spacing: 0.25em;
+  font-weight: 800;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--coral);
 }
 
 .label {
-  font-family: 'DM Mono', monospace;
+  font-family: 'Nunito', sans-serif;
   font-size: 11px;
-  letter-spacing: 0.2em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -83,21 +90,19 @@ img { display: block; max-width: 100%; }
   margin-bottom: 48px;
 }
 
-.section-header .mono {
-  margin-bottom: 12px;
-}
+.section-header .mono { margin-bottom: 10px; }
 
 .section-header h2 {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Playfair Display', serif;
   font-size: clamp(28px, 4vw, 40px);
   line-height: 1.15;
+  color: var(--purple);
 }
 
-.section-header h2 em { font-style: italic; color: var(--accent); }
+.section-header h2 em { font-style: italic; color: var(--coral); }
 
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
 /* 5. NAVIGATION */
 .site-nav {
@@ -105,7 +110,7 @@ img { display: block; max-width: 100%; }
   top: 0;
   z-index: 100;
   height: var(--nav-height);
-  background: rgba(13, 13, 15, 0.92);
+  background: rgba(245, 238, 224, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -115,10 +120,11 @@ img { display: block; max-width: 100%; }
 }
 
 .nav-logo {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Playfair Display', serif;
   font-size: 22px;
-  color: var(--accent);
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 0.04em;
 }
 
 .nav-links {
@@ -129,7 +135,7 @@ img { display: block; max-width: 100%; }
 
 .nav-links a {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--muted);
   transition: color 0.2s;
   position: relative;
@@ -139,17 +145,17 @@ img { display: block; max-width: 100%; }
 .nav-links a:hover { color: var(--text); }
 
 .nav-links a.active {
-  color: var(--accent);
+  color: var(--coral);
 }
 
 .nav-links a.active::after {
   content: '';
   position: absolute;
   bottom: -2px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--accent);
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--coral);
+  border-radius: 1px;
 }
 
 .nav-hamburger {
@@ -166,26 +172,26 @@ img { display: block; max-width: 100%; }
   display: none;
   position: fixed;
   top: var(--nav-height);
-  left: 0;
-  right: 0;
+  left: 0; right: 0;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   padding: 24px 32px;
   flex-direction: column;
   gap: 20px;
   z-index: 99;
+  box-shadow: 0 8px 24px rgba(92,45,142,0.08);
 }
 
 .nav-mobile.open { display: flex; }
 
 .nav-mobile a {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--muted);
   transition: color 0.2s;
 }
 
-.nav-mobile a:hover, .nav-mobile a.active { color: var(--accent); }
+.nav-mobile a:hover, .nav-mobile a.active { color: var(--coral); }
 
 /* 6. CARDS */
 .card {
@@ -195,119 +201,106 @@ img { display: block; max-width: 100%; }
   padding: 24px;
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s;
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.2s;
 }
 
-.card.visible {
-  opacity: 1;
-  transform: none;
-}
-
-.card:hover {
-  border-color: #3a3a48;
-}
+.card.visible { opacity: 1; transform: none; }
+.card:hover { box-shadow: 0 4px 20px rgba(92,45,142,0.08); }
 
 /* 7. BUTTONS */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  border-radius: var(--radius-sm);
+  padding: 11px 22px;
+  border-radius: 100px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s;
   border: none;
   text-decoration: none;
+  font-family: 'Nunito', sans-serif;
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #0d0d0f;
+  background: var(--coral);
+  color: #fff;
 }
-
-.btn-primary:hover {
-  background: #d4b87a;
-}
+.btn-primary:hover { background: #e86e54; transform: translateY(-1px); }
 
 .btn-outline {
   background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
+  border: 2px solid var(--purple);
+  color: var(--purple);
 }
-
-.btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
+.btn-outline:hover { background: var(--purple); color: #fff; }
 
 .btn-ghost {
   background: transparent;
   color: var(--muted);
   border: 1px solid var(--border);
 }
+.btn-ghost:hover { color: var(--text); border-color: #ccc; }
 
-.btn-ghost:hover {
-  color: var(--text);
-  border-color: #3a3a48;
+.btn-purple {
+  background: var(--purple);
+  color: #fff;
 }
+.btn-purple:hover { background: #4e2680; transform: translateY(-1px); }
 
 /* 8. PDF CARD */
 .pdf-card {
-  background: var(--surface2);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px;
   display: flex;
   align-items: center;
   gap: 16px;
-  transition: border-color 0.2s;
+  transition: box-shadow 0.2s;
 }
 
-.pdf-card:hover { border-color: #3a3a48; }
+.pdf-card:hover { box-shadow: 0 4px 16px rgba(92,45,142,0.08); }
 
 .pdf-icon {
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  background: rgba(200, 169, 110, 0.12);
-  border: 1px solid rgba(200, 169, 110, 0.25);
+  background: rgba(244, 131, 106, 0.1);
+  border: 1px solid rgba(244, 131, 106, 0.3);
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'DM Mono', monospace;
+  font-family: 'Nunito', sans-serif;
   font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--coral);
 }
 
-.pdf-meta {
-  flex: 1;
-  min-width: 0;
-}
+.pdf-meta { flex: 1; min-width: 0; }
 
 .pdf-title {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--text);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .pdf-filename {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
-  letter-spacing: 0.05em;
+  font-family: monospace;
+  letter-spacing: 0.02em;
 }
 
 .pdf-size {
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -335,19 +328,13 @@ img { display: block; max-width: 100%; }
 }
 
 /* 9. IMAGE LIGHTBOX */
-.lightbox-trigger {
-  cursor: zoom-in;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  transition: opacity 0.2s;
-}
-
-.lightbox-trigger:hover { opacity: 0.9; }
+.lightbox-trigger { cursor: zoom-in; }
+.lightbox-trigger:hover { opacity: 0.92; }
 
 .lightbox-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.88);
+  background: rgba(30,16,32,0.88);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -362,7 +349,7 @@ img { display: block; max-width: 100%; }
   max-height: 90vh;
   object-fit: contain;
   border-radius: var(--radius-sm);
-  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.5);
 }
 
 /* 10. PAGE HERO (sub-pages) */
@@ -372,14 +359,13 @@ img { display: block; max-width: 100%; }
   margin-bottom: 64px;
 }
 
-.page-hero .mono {
-  margin-bottom: 16px;
-}
+.page-hero .mono { margin-bottom: 14px; }
 
 .page-hero h1 {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Playfair Display', serif;
   font-size: clamp(32px, 5vw, 52px);
   line-height: 1.1;
+  color: var(--purple);
   margin-bottom: 16px;
 }
 
@@ -387,10 +373,10 @@ img { display: block; max-width: 100%; }
   color: var(--muted);
   font-size: 16px;
   max-width: 560px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
-/* 11. TAGS / CHIPS */
+/* 11. CHIPS / TAGS */
 .chip {
   display: inline-block;
   background: var(--surface2);
@@ -398,17 +384,11 @@ img { display: block; max-width: 100%; }
   border-radius: 100px;
   padding: 4px 12px;
   font-size: 12px;
-  font-family: 'DM Mono', monospace;
+  font-weight: 600;
   color: var(--muted);
-  letter-spacing: 0.05em;
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
 /* 12. DIVIDER */
 .divider {
@@ -422,6 +402,7 @@ img { display: block; max-width: 100%; }
   border-top: 1px solid var(--border);
   padding: 32px 0;
   margin-top: 80px;
+  background: var(--surface);
 }
 
 .site-footer .inner {
@@ -432,20 +413,38 @@ img { display: block; max-width: 100%; }
 }
 
 .site-footer .footer-brand {
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px;
-  color: var(--accent);
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--purple);
 }
 
-.site-footer .footer-meta {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
+.site-footer .footer-tagline {
+  font-size: 13px;
+  font-weight: 600;
   color: var(--muted);
-  letter-spacing: 0.1em;
-  text-align: right;
 }
 
-/* 14. ANIMATIONS */
+.site-footer .footer-tagline strong { color: var(--coral); }
+
+/* 14. BREADCRUMB */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.breadcrumb a { color: var(--muted); transition: color 0.2s; }
+.breadcrumb a:hover { color: var(--coral); }
+.breadcrumb .sep { color: var(--border); }
+.breadcrumb .current { color: var(--coral); }
+
+/* 15. ANIMATIONS */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: none; }
@@ -456,22 +455,28 @@ img { display: block; max-width: 100%; }
   to   { opacity: 1; }
 }
 
-/* 15. RESPONSIVE */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244,131,106,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(244,131,106,0); }
+}
+
+/* 16. SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* 17. RESPONSIVE */
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .nav-hamburger { display: block; }
-
-  .grid-2,
-  .grid-3,
-  .grid-4 { grid-template-columns: 1fr; }
-
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .section { padding: 56px 0; }
-
   .pdf-card { flex-wrap: wrap; }
   .pdf-actions { width: 100%; }
-
   .site-footer .inner { flex-direction: column; align-items: flex-start; }
-  .site-footer .footer-meta { text-align: left; }
 }
 
 @media (max-width: 480px) {

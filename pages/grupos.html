@@ -4,158 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grupos — Miro Boards · FLOW</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/flow.css">
 <style>
-  /* Group section */
-  .grupo-section {
-    margin-bottom: 72px;
-    scroll-margin-top: calc(var(--nav-height) + 24px);
-  }
+  .grupo-section { margin-bottom: 72px; scroll-margin-top: calc(var(--nav-height) + 24px); }
 
-  .grupo-header {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 24px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--border);
-  }
+  .grupo-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 2px solid var(--border); }
 
-  .grupo-header h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 28px;
-    line-height: 1;
-  }
+  .grupo-header h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; }
 
-  .grupo-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 100px;
-    border: 1px solid;
-  }
+  .grupo-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; border: 1px solid; }
 
-  /* Per-group accent colors */
-  #grupo-1 .grupo-tag { color: var(--accent2);  border-color: var(--accent2);  }
-  #grupo-2 .grupo-tag { color: var(--accent3);  border-color: var(--accent3);  }
-  #grupo-3 .grupo-tag { color: var(--accent);   border-color: var(--accent);   }
-  #grupo-4 .grupo-tag { color: #9b8fc8;         border-color: #9b8fc8;         }
-  #grupo-5 .grupo-tag { color: #7ec8a0;         border-color: #7ec8a0;         }
-  #grupo-6 .grupo-tag { color: var(--accent2);  border-color: var(--accent2);  }
+  #grupo-1 .grupo-header h2, #grupo-1 .grupo-tag { color: var(--purple); border-color: var(--purple); }
+  #grupo-2 .grupo-header h2, #grupo-2 .grupo-tag { color: var(--coral); border-color: var(--coral); }
+  #grupo-3 .grupo-header h2, #grupo-3 .grupo-tag { color: #2E8B7A; border-color: #2E8B7A; }
+  #grupo-4 .grupo-header h2, #grupo-4 .grupo-tag { color: var(--purple); border-color: var(--purple); }
+  #grupo-5 .grupo-header h2, #grupo-5 .grupo-tag { color: var(--coral); border-color: var(--coral); }
+  #grupo-6 .grupo-header h2, #grupo-6 .grupo-tag { color: #2E8B7A; border-color: #2E8B7A; }
 
-  #grupo-1 .grupo-header h2 { color: var(--accent2); }
-  #grupo-2 .grupo-header h2 { color: var(--accent3); }
-  #grupo-3 .grupo-header h2 { color: var(--accent);  }
-  #grupo-4 .grupo-header h2 { color: #9b8fc8; }
-  #grupo-5 .grupo-header h2 { color: #7ec8a0; }
-  #grupo-6 .grupo-header h2 { color: var(--accent2); }
+  .grupo-pdfs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
-  /* PDF grid inside each group */
-  .grupo-pdfs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
+  .grupo-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 56px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .grupo-nav a { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 6px 14px; border: 1px solid var(--border); border-radius: 100px; transition: all 0.2s; }
+  .grupo-nav a:hover { color: var(--purple); border-color: var(--purple); background: rgba(92,45,142,0.05); }
 
-  /* Breadcrumb */
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-
-  .breadcrumb a { color: var(--muted); transition: color 0.2s; }
-  .breadcrumb a:hover { color: var(--text); }
-  .breadcrumb .sep { color: var(--border); }
-  .breadcrumb .current { color: var(--accent); }
-
-  /* Quick-jump nav */
-  .grupo-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 56px;
-    padding: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
-
-  .grupo-nav a {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 6px 14px;
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    transition: all 0.2s;
-  }
-
-  .grupo-nav a:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-
-  @media (max-width: 768px) {
-    .grupo-pdfs { grid-template-columns: 1fr 1fr; }
-    .grupo-header { flex-wrap: wrap; }
-  }
-
-  @media (max-width: 480px) {
-    .grupo-pdfs { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 768px) { .grupo-pdfs { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .grupo-pdfs { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body data-page="grupos">
 
-<!-- NAVIGATION -->
 <nav class="site-nav">
-  <a class="nav-logo" href="../index.html">FLOW</a>
+  <a class="nav-logo" href="../index.html">F.L.O.W.</a>
   <div class="nav-links">
-    <a href="../index.html#jornada" data-page="home">Jornada</a>
-    <a href="grupos.html" data-page="grupos" class="active">Grupos</a>
-    <a href="../mbti_grupo.html" data-page="mbti">Personalidades</a>
-    <a href="materiais.html" data-page="materiais">Materiais</a>
+    <a href="../index.html#o-time">O Time</a>
+    <a href="../index.html#metodologia">Metodologia</a>
+    <a href="../index.html#jornada">Jornada</a>
+    <a href="materiais.html">Materiais</a>
   </div>
   <button class="nav-hamburger" aria-label="Menu" aria-expanded="false">☰</button>
 </nav>
 <div class="nav-mobile">
-  <a href="../index.html#jornada" data-page="home">Jornada</a>
-  <a href="grupos.html" data-page="grupos" class="active">Grupos</a>
-  <a href="../mbti_grupo.html" data-page="mbti">Personalidades</a>
-  <a href="materiais.html" data-page="materiais">Materiais</a>
+  <a href="../index.html#o-time">O Time</a>
+  <a href="../index.html#metodologia">Metodologia</a>
+  <a href="../index.html#jornada">Jornada</a>
+  <a href="materiais.html">Materiais</a>
 </div>
 
 <div class="container" style="padding-top: 48px;">
 
-  <!-- BREADCRUMB -->
   <div class="breadcrumb">
     <a href="../index.html">Flow</a>
     <span class="sep">·</span>
     <span class="current">Grupos</span>
   </div>
 
-  <!-- PAGE HERO -->
   <div class="page-hero">
     <div class="mono">Os Grupos</div>
-    <h1>17 Problemas <em style="font-style:italic; color:var(--accent)">Identificados</em></h1>
-    <p>
-      Cada participante elaborou sua proposta de problema individualmente no Miro, usando o framework CP2B para localizar e descrever um problema real dentro de uma cadeia de produção. Aqui estão todos os boards exportados.
-    </p>
+    <h1>17 Problemas <em style="color:var(--coral)">Identificados</em></h1>
+    <p>Cada participante elaborou sua proposta de problema individualmente no Miro, usando o framework CP2B para localizar e descrever um problema real dentro de uma cadeia de produção. Aqui estão todos os boards exportados.</p>
   </div>
 
-  <!-- QUICK JUMP -->
   <nav class="grupo-nav" aria-label="Ir para grupo">
     <a href="#grupo-1">Grupo 1</a>
     <a href="#grupo-2">Grupo 2</a>
@@ -171,314 +80,92 @@
       <h2>Grupo 1</h2>
       <span class="grupo-tag">3 participantes</span>
     </div>
-    <div class="chips" style="margin-bottom:24px;">
-      <span class="chip">Jessica</span>
-      <span class="chip">Lucas</span>
-      <span class="chip">Renata R.</span>
-    </div>
+    <div class="chips" style="margin-bottom:20px;"><span class="chip">Jessica</span><span class="chip">Lucas</span><span class="chip">Renata R.</span></div>
     <div class="grupo-pdfs">
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Jessica</div>
-          <div class="pdf-filename">GRUPO_1_PROBLEMA_JESSICA.pdf</div>
-          <div class="pdf-size">81 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_JESSICA.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_JESSICA.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Lucas</div>
-          <div class="pdf-filename">GRUPO_1_PROBLEMA_LUCAS.pdf</div>
-          <div class="pdf-size">153 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_LUCAS.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_LUCAS.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Renata R.</div>
-          <div class="pdf-filename">GRUPO_1_PROBLEMA_RENATA_R.pdf</div>
-          <div class="pdf-size">108 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_RENATA_R.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_RENATA_R.pdf">Visualizar</button>
-        </div>
-      </div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Jessica</div><div class="pdf-filename">GRUPO_1_PROBLEMA_JESSICA.pdf</div><div class="pdf-size">81 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_JESSICA.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_JESSICA.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Lucas</div><div class="pdf-filename">GRUPO_1_PROBLEMA_LUCAS.pdf</div><div class="pdf-size">153 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_LUCAS.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_LUCAS.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Renata R.</div><div class="pdf-filename">GRUPO_1_PROBLEMA_RENATA_R.pdf</div><div class="pdf-size">108 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_RENATA_R.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo1/GRUPO_1_PROBLEMA_RENATA_R.pdf">Visualizar</button></div></div>
     </div>
   </section>
 
   <!-- GRUPO 2 -->
   <section class="grupo-section" id="grupo-2">
-    <div class="grupo-header">
-      <h2>Grupo 2</h2>
-      <span class="grupo-tag">3 participantes</span>
-    </div>
-    <div class="chips" style="margin-bottom:24px;">
-      <span class="chip">Amanda</span>
-      <span class="chip">Luciana</span>
-      <span class="chip">Simone</span>
-    </div>
+    <div class="grupo-header"><h2>Grupo 2</h2><span class="grupo-tag">3 participantes</span></div>
+    <div class="chips" style="margin-bottom:20px;"><span class="chip">Amanda</span><span class="chip">Luciana</span><span class="chip">Simone</span></div>
     <div class="grupo-pdfs">
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Amanda</div>
-          <div class="pdf-filename">GRUPO_2_PROBLEMA_AMANDA.pdf</div>
-          <div class="pdf-size">119 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_AMANDA.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_AMANDA.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Luciana</div>
-          <div class="pdf-filename">GRUPO_2_PROBLEMA_LUCIANA.pdf</div>
-          <div class="pdf-size">116 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_LUCIANA.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_LUCIANA.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Simone</div>
-          <div class="pdf-filename">GRUPO_2_PROBLEMA_SIMONE.pdf</div>
-          <div class="pdf-size">38 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_SIMONE.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_SIMONE.pdf">Visualizar</button>
-        </div>
-      </div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Amanda</div><div class="pdf-filename">GRUPO_2_PROBLEMA_AMANDA.pdf</div><div class="pdf-size">119 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_AMANDA.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_AMANDA.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Luciana</div><div class="pdf-filename">GRUPO_2_PROBLEMA_LUCIANA.pdf</div><div class="pdf-size">116 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_LUCIANA.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_LUCIANA.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Simone</div><div class="pdf-filename">GRUPO_2_PROBLEMA_SIMONE.pdf</div><div class="pdf-size">38 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_SIMONE.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo2/GRUPO_2_PROBLEMA_SIMONE.pdf">Visualizar</button></div></div>
     </div>
   </section>
 
   <!-- GRUPO 3 -->
   <section class="grupo-section" id="grupo-3">
-    <div class="grupo-header">
-      <h2>Grupo 3</h2>
-      <span class="grupo-tag">3 participantes</span>
-    </div>
-    <div class="chips" style="margin-bottom:24px;">
-      <span class="chip">Bruna</span>
-      <span class="chip">Maria Eduarda</span>
-      <span class="chip">Sofia</span>
-    </div>
+    <div class="grupo-header"><h2>Grupo 3</h2><span class="grupo-tag">3 participantes</span></div>
+    <div class="chips" style="margin-bottom:20px;"><span class="chip">Bruna</span><span class="chip">Maria Eduarda</span><span class="chip">Sofia</span></div>
     <div class="grupo-pdfs">
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Bruna</div>
-          <div class="pdf-filename">GRUPO_3_PROBLEMA_BRUNA.pdf</div>
-          <div class="pdf-size">102 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_BRUNA.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_BRUNA.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Maria Eduarda</div>
-          <div class="pdf-filename">GRUPO_3_PROBLEMA_MARIA_EDUARDA.pdf</div>
-          <div class="pdf-size">76 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_MARIA_EDUARDA.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_MARIA_EDUARDA.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Sofia</div>
-          <div class="pdf-filename">GRUPO_3_PROBLEMA_SOFIA.pdf</div>
-          <div class="pdf-size">46 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_SOFIA.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_SOFIA.pdf">Visualizar</button>
-        </div>
-      </div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Bruna</div><div class="pdf-filename">GRUPO_3_PROBLEMA_BRUNA.pdf</div><div class="pdf-size">102 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_BRUNA.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_BRUNA.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Maria Eduarda</div><div class="pdf-filename">GRUPO_3_PROBLEMA_MARIA_EDUARDA.pdf</div><div class="pdf-size">76 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_MARIA_EDUARDA.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_MARIA_EDUARDA.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Sofia</div><div class="pdf-filename">GRUPO_3_PROBLEMA_SOFIA.pdf</div><div class="pdf-size">46 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_SOFIA.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo3/GRUPO_3_PROBLEMA_SOFIA.pdf">Visualizar</button></div></div>
     </div>
   </section>
 
   <!-- GRUPO 4 -->
   <section class="grupo-section" id="grupo-4">
-    <div class="grupo-header">
-      <h2>Grupo 4</h2>
-      <span class="grupo-tag">3 participantes</span>
-    </div>
-    <div class="chips" style="margin-bottom:24px;">
-      <span class="chip">Fabiane</span>
-      <span class="chip">Irina</span>
-      <span class="chip">Renata B.</span>
-    </div>
+    <div class="grupo-header"><h2>Grupo 4</h2><span class="grupo-tag">3 participantes</span></div>
+    <div class="chips" style="margin-bottom:20px;"><span class="chip">Fabiane</span><span class="chip">Irina</span><span class="chip">Renata B.</span></div>
     <div class="grupo-pdfs">
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Fabiane</div>
-          <div class="pdf-filename">GRUPO_4_PROBLEMA_FABIANE.pdf</div>
-          <div class="pdf-size">90 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_FABIANE.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_FABIANE.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Irina</div>
-          <div class="pdf-filename">GRUPO_4_PROBLEMA_IRINA.pdf</div>
-          <div class="pdf-size">83 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_IRINA.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_IRINA.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Renata B.</div>
-          <div class="pdf-filename">GRUPO_4_PROBLEMA_RENATA_B.pdf</div>
-          <div class="pdf-size">65 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_RENATA_B.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_RENATA_B.pdf">Visualizar</button>
-        </div>
-      </div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Fabiane</div><div class="pdf-filename">GRUPO_4_PROBLEMA_FABIANE.pdf</div><div class="pdf-size">90 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_FABIANE.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_FABIANE.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Irina</div><div class="pdf-filename">GRUPO_4_PROBLEMA_IRINA.pdf</div><div class="pdf-size">83 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_IRINA.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_IRINA.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Renata B.</div><div class="pdf-filename">GRUPO_4_PROBLEMA_RENATA_B.pdf</div><div class="pdf-size">65 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_RENATA_B.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo4/GRUPO_4_PROBLEMA_RENATA_B.pdf">Visualizar</button></div></div>
     </div>
   </section>
 
   <!-- GRUPO 5 -->
   <section class="grupo-section" id="grupo-5">
-    <div class="grupo-header">
-      <h2>Grupo 5</h2>
-      <span class="grupo-tag">3 participantes</span>
-    </div>
-    <div class="chips" style="margin-bottom:24px;">
-      <span class="chip">Ana Beatriz</span>
-      <span class="chip">Leonardo</span>
-      <span class="chip">Lucely</span>
-    </div>
+    <div class="grupo-header"><h2>Grupo 5</h2><span class="grupo-tag">3 participantes</span></div>
+    <div class="chips" style="margin-bottom:20px;"><span class="chip">Ana Beatriz</span><span class="chip">Leonardo</span><span class="chip">Lucely</span></div>
     <div class="grupo-pdfs">
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Ana Beatriz</div>
-          <div class="pdf-filename">GRUPO_5_PROBLEMA_ANA_BEATRIZ.pdf</div>
-          <div class="pdf-size">111 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_ANA_BEATRIZ.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_ANA_BEATRIZ.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Leonardo</div>
-          <div class="pdf-filename">GRUPO_5_PROBLEMA_LEONARDO.pdf</div>
-          <div class="pdf-size">59 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_LEONARDO.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_LEONARDO.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Lucely</div>
-          <div class="pdf-filename">GRUPO_5_PROBLEMA_LUCELY.pdf</div>
-          <div class="pdf-size">61 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_LUCELY.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_LUCELY.pdf">Visualizar</button>
-        </div>
-      </div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Ana Beatriz</div><div class="pdf-filename">GRUPO_5_PROBLEMA_ANA_BEATRIZ.pdf</div><div class="pdf-size">111 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_ANA_BEATRIZ.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_ANA_BEATRIZ.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Leonardo</div><div class="pdf-filename">GRUPO_5_PROBLEMA_LEONARDO.pdf</div><div class="pdf-size">59 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_LEONARDO.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_LEONARDO.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Lucely</div><div class="pdf-filename">GRUPO_5_PROBLEMA_LUCELY.pdf</div><div class="pdf-size">61 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_LUCELY.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo5/GRUPO_5_PROBLEMA_LUCELY.pdf">Visualizar</button></div></div>
     </div>
   </section>
 
   <!-- GRUPO 6 -->
   <section class="grupo-section" id="grupo-6">
-    <div class="grupo-header">
-      <h2>Grupo 6</h2>
-      <span class="grupo-tag">2 participantes</span>
-    </div>
-    <div class="chips" style="margin-bottom:24px;">
-      <span class="chip">Denis</span>
-      <span class="chip">Mayara</span>
-    </div>
-    <div class="grupo-pdfs" style="grid-template-columns: repeat(2, 1fr); max-width: 640px;">
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Denis</div>
-          <div class="pdf-filename">GRUPO_6_PROBLEMA_DENIS.pdf</div>
-          <div class="pdf-size">88 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo6/GRUPO_6_PROBLEMA_DENIS.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo6/GRUPO_6_PROBLEMA_DENIS.pdf">Visualizar</button>
-        </div>
-      </div>
-      <div class="pdf-card card">
-        <div class="pdf-icon">PDF</div>
-        <div class="pdf-meta">
-          <div class="pdf-title">Problema — Mayara</div>
-          <div class="pdf-filename">GRUPO_6_PROBLEMA_MAYARA.pdf</div>
-          <div class="pdf-size">91 KB · Miro Board Export</div>
-        </div>
-        <div class="pdf-actions">
-          <a class="btn btn-primary" href="../pdfs/grupos/grupo6/GRUPO_6_PROBLEMA_MAYARA.pdf" target="_blank">Abrir</a>
-          <button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo6/GRUPO_6_PROBLEMA_MAYARA.pdf">Visualizar</button>
-        </div>
-      </div>
+    <div class="grupo-header"><h2>Grupo 6</h2><span class="grupo-tag">2 participantes</span></div>
+    <div class="chips" style="margin-bottom:20px;"><span class="chip">Denis</span><span class="chip">Mayara</span></div>
+    <div class="grupo-pdfs" style="grid-template-columns: repeat(2,1fr); max-width: 640px;">
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Denis</div><div class="pdf-filename">GRUPO_6_PROBLEMA_DENIS.pdf</div><div class="pdf-size">88 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo6/GRUPO_6_PROBLEMA_DENIS.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo6/GRUPO_6_PROBLEMA_DENIS.pdf">Visualizar</button></div></div>
+      <div class="pdf-card reveal"><div class="pdf-icon">PDF</div><div class="pdf-meta"><div class="pdf-title">Problema — Mayara</div><div class="pdf-filename">GRUPO_6_PROBLEMA_MAYARA.pdf</div><div class="pdf-size">91 KB · Miro Export</div></div><div class="pdf-actions"><a class="btn btn-primary" href="../pdfs/grupos/grupo6/GRUPO_6_PROBLEMA_MAYARA.pdf" target="_blank">Abrir</a><button class="btn btn-ghost" data-pdf-embed="../pdfs/grupos/grupo6/GRUPO_6_PROBLEMA_MAYARA.pdf">Visualizar</button></div></div>
     </div>
   </section>
 
-  <!-- BOTTOM NAV -->
   <div style="display:flex; justify-content:space-between; align-items:center; padding:32px 0 80px; border-top:1px solid var(--border);">
-    <a href="../index.html#grupos" class="btn btn-ghost">← Voltar ao Início</a>
+    <a href="../index.html#o-time" class="btn btn-ghost">← Voltar ao Início</a>
     <a href="../mbti_grupo.html" class="btn btn-outline">Ver Personalidades →</a>
   </div>
 
 </div>
 
-<!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="inner">
-      <div class="footer-brand">FLOW</div>
-      <div class="footer-meta">
-        Curso de Empreendedorismo · Karina<br>
-        6 Grupos · 17 Miro Boards
-      </div>
+      <div class="footer-brand">F.L.O.W.</div>
+      <div class="footer-tagline">Empreendedorismo para Pesquisadores · <strong>Ki</strong></div>
     </div>
   </div>
 </footer>
 
 <script src="../assets/js/flow.js"></script>
+<script>
+  (function() {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  })();
+</script>
 </body>
 </html>

@@ -3,515 +3,712 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FLOW — Curso de Empreendedorismo</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>F.L.O.W. — Empreendedorismo para Pesquisadores</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/flow.css">
 <style>
-  /* INDEX-SPECIFIC STYLES */
 
-  /* HERO */
-  .hero {
-    min-height: calc(100vh - var(--nav-height));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 80px 24px;
-    position: relative;
-  }
+/* ── HERO ─────────────────────────────────────────────── */
+.hero {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  padding: 80px 24px;
+  position: relative;
+  overflow: hidden;
+}
 
-  .hero-inner {
-    max-width: 700px;
-    animation: fadeUp 0.9s ease both;
-  }
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(92,45,142,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
 
-  .hero-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,217,63,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
 
-  .hero h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(40px, 7vw, 72px);
-    line-height: 1.08;
-    margin-bottom: 24px;
-  }
+.hero-inner {
+  max-width: 760px;
+  animation: fadeUp 0.9s ease both;
+  position: relative;
+}
 
-  .hero h1 em { font-style: italic; color: var(--accent); }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 28px;
+}
 
-  .hero-sub {
-    color: var(--muted);
-    font-size: 17px;
-    font-weight: 300;
-    line-height: 1.65;
-    max-width: 520px;
-    margin: 0 auto 40px;
-  }
+.hero-eyebrow .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+}
 
-  .hero-ctas {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
+.hero-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(64px, 11vw, 120px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--coral);
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
 
-  /* STATS STRIP */
-  .stats-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: 80px;
-  }
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3.5vw, 36px);
+  font-weight: 700;
+  color: var(--purple);
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
 
-  .stat-item {
-    background: var(--surface);
-    padding: 28px 20px;
-    text-align: center;
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
+.hero-mission {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 36px;
+  max-width: 520px;
+  font-weight: 400;
+}
 
-  .stat-item.visible { opacity: 1; transform: none; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 64px; }
 
-  .stat-number {
-    font-family: 'DM Serif Display', serif;
-    font-size: 36px;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
+.hero-ki {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
 
-  .stat-label {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 400;
-  }
+.ki-mark {
+  width: 32px; height: 32px;
+  background: var(--purple);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 900;
+  color: #fff;
+  flex-shrink: 0;
+}
 
-  /* ABOUT TWO-COL */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: start;
-    margin-bottom: 80px;
-  }
+.ki-tagline {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
 
-  .about-text h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(26px, 3.5vw, 36px);
-    line-height: 1.2;
-    margin-bottom: 20px;
-  }
+.ki-tagline strong { color: var(--text); font-weight: 700; }
 
-  .about-text h2 em { font-style: italic; color: var(--accent); }
+/* ── STATS ───────────────────────────────────────────── */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--border);
+  margin-bottom: 80px;
+}
 
-  .about-text p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.7;
-    margin-bottom: 16px;
-  }
+.stat-item {
+  background: var(--surface);
+  padding: 28px 20px;
+  text-align: center;
+}
 
-  /* TIMELINE */
-  .timeline {
-    position: relative;
-    padding-left: 48px;
-    margin-bottom: 80px;
-  }
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--purple);
+  line-height: 1;
+  margin-bottom: 6px;
+}
 
-  .timeline::before {
-    content: '';
-    position: absolute;
-    left: 16px;
-    top: 8px;
-    bottom: 8px;
-    width: 1px;
-    background: var(--border);
-  }
+.stat-label { font-size: 12px; font-weight: 600; color: var(--muted); }
 
-  .timeline-node {
-    position: relative;
-    margin-bottom: 48px;
-    opacity: 0;
-    transform: translateX(-12px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
+/* ── O TIME ──────────────────────────────────────────── */
+.team-photo-wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 32px;
+  position: relative;
+}
 
-  .timeline-node.visible { opacity: 1; transform: none; }
+.team-photo-wrap img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  display: block;
+}
 
-  .timeline-dot {
-    position: absolute;
-    left: -40px;
-    top: 6px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 2px solid;
-    background: var(--bg);
-  }
+.team-photo-caption {
+  background: var(--purple);
+  color: #fff;
+  padding: 16px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  font-style: italic;
+}
 
-  .timeline-node.day1 .timeline-dot { border-color: var(--day1); box-shadow: 0 0 8px rgba(126,184,200,0.4); }
-  .timeline-node.day2 .timeline-dot { border-color: var(--day2); box-shadow: 0 0 8px rgba(200,169,110,0.4); }
+.grupos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 32px;
+}
 
-  .timeline-meta {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
+.grupo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
 
-  .timeline-node.day1 .timeline-meta { color: var(--day1); }
-  .timeline-node.day2 .timeline-meta { color: var(--day2); }
+.grupo-card:hover { box-shadow: 0 6px 24px rgba(92,45,142,0.1); transform: translateY(-2px); }
 
-  .timeline-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 24px;
-    margin-bottom: 12px;
-  }
+.grupo-num {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
 
-  .timeline-desc {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.65;
-    margin-bottom: 16px;
-    max-width: 560px;
-  }
+.grupo-card:nth-child(1) .grupo-num { color: var(--purple); }
+.grupo-card:nth-child(2) .grupo-num { color: var(--coral); }
+.grupo-card:nth-child(3) .grupo-num { color: #2E8B7A; }
+.grupo-card:nth-child(4) .grupo-num { color: var(--purple); }
+.grupo-card:nth-child(5) .grupo-num { color: var(--coral); }
+.grupo-card:nth-child(6) .grupo-num { color: #2E8B7A; }
 
-  .timeline-bullets {
-    list-style: none;
-    margin-bottom: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+.grupo-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
 
-  .timeline-bullets li {
-    font-size: 12px;
-    font-family: 'DM Mono', monospace;
-    color: var(--muted);
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    padding: 4px 12px;
-    letter-spacing: 0.05em;
-  }
+/* MBTI Teaser */
+.mbti-teaser {
+  background: var(--surface);
+  border: 2px solid var(--purple);
+  border-radius: var(--radius);
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+  margin-top: 16px;
+}
 
-  /* GROUP CARDS */
-  .grupos-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 80px;
-  }
+.mbti-teaser h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 10px;
+}
 
-  .grupo-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px;
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s;
-  }
+.mbti-teaser h3 em { font-style: italic; color: var(--coral); }
 
-  .grupo-card.visible { opacity: 1; transform: none; }
-  .grupo-card:hover { border-color: #3a3a48; }
+.mbti-teaser p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 20px;
+  max-width: 440px;
+}
 
-  .grupo-number {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
+.mbti-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin-bottom: 20px; }
 
-  .grupo-card:nth-child(1) .grupo-number { color: var(--accent2); }
-  .grupo-card:nth-child(2) .grupo-number { color: var(--accent3); }
-  .grupo-card:nth-child(3) .grupo-number { color: var(--accent); }
-  .grupo-card:nth-child(4) .grupo-number { color: #9b8fc8; }
-  .grupo-card:nth-child(5) .grupo-number { color: #7ec8a0; }
-  .grupo-card:nth-child(6) .grupo-number { color: var(--accent2); }
+.bar-row { display: flex; flex-direction: column; gap: 4px; }
 
-  .grupo-card h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 20px;
-    margin-bottom: 14px;
-  }
+.bar-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
 
-  /* MBTI TEASER */
-  .mbti-teaser {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 40px;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 32px;
-    align-items: center;
-    margin-bottom: 80px;
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
+.bar-label span { color: var(--purple); font-weight: 800; }
 
-  .mbti-teaser.visible { opacity: 1; transform: none; }
+.bar-track { height: 5px; background: var(--surface2); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+.bar-fill { height: 100%; border-radius: 3px; }
 
-  .mbti-teaser-left h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(24px, 3vw, 32px);
-    margin-bottom: 12px;
-  }
+.mbti-badge {
+  background: var(--purple);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  text-align: center;
+  min-width: 150px;
+  color: #fff;
+}
 
-  .mbti-teaser-left h2 em { font-style: italic; color: var(--accent3); }
+.mbti-badge-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; margin-bottom: 10px; }
+.mbti-badge-type { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; line-height: 1; color: var(--lime); margin-bottom: 6px; }
+.mbti-badge-name { font-size: 12px; font-weight: 600; opacity: 0.8; }
 
-  .mbti-teaser-left p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.65;
-    margin-bottom: 20px;
-    max-width: 440px;
-  }
+/* ── METODOLOGIA ─────────────────────────────────────── */
+.method-hero {
+  background: var(--purple);
+  border-radius: var(--radius);
+  padding: 56px 48px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
 
-  .mbti-mini-bars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 24px;
-    margin-bottom: 20px;
-  }
+.method-hero::after {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(200,217,63,0.1);
+  pointer-events: none;
+}
 
-  .mini-bar-row { display: flex; flex-direction: column; gap: 4px; }
+.method-hero-label { font-size: 11px; font-weight: 800; letter-spacing: 0.25em; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; }
+.method-hero-title { font-family: 'Playfair Display', serif; font-size: clamp(36px, 6vw, 64px); font-weight: 900; color: #fff; line-height: 1; letter-spacing: 0.1em; margin-bottom: 12px; }
+.method-hero-sub { font-family: 'Playfair Display', serif; font-size: 20px; color: rgba(255,255,255,0.85); font-style: italic; margin-bottom: 24px; }
+.method-hero-mission { font-size: 15px; color: rgba(255,255,255,0.65); max-width: 520px; line-height: 1.65; }
 
-  .mini-bar-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-  }
+/* Infinity loop */
+.flow-loop {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 48px 32px 40px;
+  text-align: center;
+  margin-bottom: 16px;
+}
 
-  .mini-bar-label span { color: var(--text); }
+.flow-loop-label { font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--coral); margin-bottom: 20px; }
+.flow-loop-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--purple); margin-bottom: 32px; }
 
-  .mini-bar-track {
-    height: 4px;
-    background: var(--surface2);
-    border-radius: 2px;
-    overflow: hidden;
-  }
+.loop-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
 
-  .mini-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    transition: width 1s ease;
-  }
+.loop-side { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.loop-side-label { font-size: 13px; font-weight: 800; color: var(--purple); letter-spacing: 0.05em; text-transform: uppercase; }
 
-  .mbti-badge {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 32px 28px;
-    text-align: center;
-    min-width: 160px;
-  }
+.loop-circle {
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  border: 3px solid var(--purple);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  background: var(--surface2);
+  position: relative;
+}
 
-  .mbti-badge-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
+.loop-connector {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--lime);
+  margin: 0 -16px;
+  position: relative;
+  top: -16px;
+  z-index: 2;
+}
 
-  .mbti-badge-type {
-    font-family: 'DM Serif Display', serif;
-    font-size: 40px;
-    color: var(--accent3);
-    line-height: 1;
-    margin-bottom: 8px;
-  }
+.loop-cycle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
-  .mbti-badge-name {
-    font-size: 11px;
-    color: var(--muted);
-  }
+.cycle-pill {
+  background: var(--lime);
+  color: var(--text);
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 
-  /* MATERIAIS STRIP */
-  .materiais-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-bottom: 24px;
-  }
+.cycle-arrow { font-size: 16px; color: var(--muted); }
 
-  @media (max-width: 768px) {
-    .about-grid { grid-template-columns: 1fr; gap: 32px; }
-    .grupos-grid { grid-template-columns: 1fr 1fr; }
-    .mbti-teaser { grid-template-columns: 1fr; }
-    .mbti-badge { min-width: unset; }
-    .stats-strip { grid-template-columns: repeat(2, 1fr); }
-    .materiais-grid { grid-template-columns: 1fr; }
-    .mbti-mini-bars { grid-template-columns: 1fr; }
-  }
+/* Philosophy contrasts */
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
 
-  @media (max-width: 480px) {
-    .grupos-grid { grid-template-columns: 1fr; }
-    .hero-ctas { flex-direction: column; align-items: center; }
-  }
+.philo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.philo-old {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--coral);
+  min-width: 100px;
+}
+
+.philo-arrow { font-size: 20px; color: var(--coral); }
+
+.philo-new {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--purple);
+}
+
+/* Micro/Médio/Macro */
+.mmm-card {
+  background: var(--coral);
+  border-radius: var(--radius);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.mmm-card::before {
+  content: '';
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.15);
+}
+
+.mmm-card::after {
+  content: '';
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.08);
+}
+
+.mmm-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.mmm-sub { font-size: 14px; opacity: 0.8; margin-bottom: 28px; }
+
+.mmm-levels { display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+
+.mmm-level { display: flex; gap: 14px; align-items: flex-start; }
+
+.mmm-level-tag {
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.2);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  min-width: 60px;
+  text-align: center;
+}
+
+.mmm-level-q { font-size: 14px; line-height: 1.5; opacity: 0.9; }
+
+/* ── NOSSA JORNADA ───────────────────────────────────── */
+.progress-banner {
+  background: var(--purple);
+  border-radius: var(--radius);
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.progress-text { color: #fff; }
+.progress-text h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.progress-text p { font-size: 13px; opacity: 0.75; }
+
+.progress-bar-wrap { flex: 1; min-width: 160px; }
+.progress-track { height: 8px; background: rgba(255,255,255,0.2); border-radius: 4px; overflow: hidden; margin-bottom: 6px; }
+.progress-fill { height: 100%; width: 20%; background: var(--lime); border-radius: 4px; }
+.progress-pct { font-size: 11px; font-weight: 800; color: var(--lime); letter-spacing: 0.1em; }
+
+/* Journey steps */
+.journey-list { display: flex; flex-direction: column; gap: 0; margin-bottom: 40px; }
+
+.journey-step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.journey-step-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.journey-dot {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.journey-dot.done { background: var(--purple); color: #fff; font-size: 18px; }
+.journey-dot.current { background: var(--coral); color: #fff; animation: pulse 2s infinite; }
+.journey-dot.future { background: var(--surface); border: 2px dashed var(--border); color: var(--muted); font-size: 12px; font-weight: 800; }
+
+.journey-connector { flex: 1; width: 2px; background: var(--border); margin: 4px 0; }
+
+.journey-step:last-child .journey-connector { display: none; }
+
+.journey-content {
+  padding: 0 0 28px 0;
+  padding-top: 8px;
+}
+
+.journey-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.journey-date { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; }
+
+.journey-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+
+.badge-presencial { background: rgba(92,45,142,0.1); color: var(--purple); }
+.badge-online { background: rgba(200,217,63,0.25); color: #5A6A00; }
+.badge-atual { background: var(--coral); color: #fff; }
+
+.journey-title { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+.journey-theme { font-size: 13px; color: var(--muted); font-style: italic; }
+
+/* Einstein quote */
+.quote-card {
+  background: var(--lime);
+  border-radius: var(--radius);
+  padding: 40px;
+  margin-bottom: 16px;
+}
+
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.quote-author { font-size: 13px; font-weight: 800; color: var(--purple); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── MATERIAIS ───────────────────────────────────────── */
+.slide-thumbs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.slide-thumb {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.slide-thumb:hover { box-shadow: 0 8px 28px rgba(92,45,142,0.12); transform: translateY(-2px); }
+
+.slide-thumb img { width: 100%; display: block; }
+
+.slide-thumb-cap {
+  background: var(--surface);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--purple);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slide-thumb-cap span { font-size: 11px; font-weight: 600; color: var(--muted); }
+
+.pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-logo { letter-spacing: 0.08em; }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .grupos-grid { grid-template-columns: 1fr 1fr; }
+  .mbti-teaser { grid-template-columns: 1fr; }
+  .mbti-badge { min-width: unset; }
+  .mbti-bars { grid-template-columns: 1fr; }
+  .philosophy-grid { grid-template-columns: 1fr; }
+  .method-hero { padding: 40px 28px; }
+  .slide-thumbs { grid-template-columns: 1fr; }
+  .pdf-grid { grid-template-columns: 1fr; }
+  .progress-banner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .grupos-grid { grid-template-columns: 1fr; }
+  .hero-ctas { flex-direction: column; align-items: flex-start; }
+  .loop-diagram { flex-direction: column; }
+  .loop-connector { transform: rotate(90deg); margin: -16px 0; top: 0; }
+}
 </style>
 </head>
 <body data-page="home">
 
-<!-- NAVIGATION -->
+<!-- NAV -->
 <nav class="site-nav">
-  <a class="nav-logo" href="index.html">FLOW</a>
+  <a class="nav-logo" href="index.html">F.L.O.W.</a>
   <div class="nav-links">
+    <a href="#o-time" data-page="home">O Time</a>
+    <a href="#metodologia" data-page="home">Metodologia</a>
     <a href="#jornada" data-page="home">Jornada</a>
-    <a href="pages/grupos.html" data-page="grupos">Grupos</a>
-    <a href="mbti_grupo.html" data-page="mbti">Personalidades</a>
-    <a href="pages/materiais.html" data-page="materiais">Materiais</a>
+    <a href="#materiais" data-page="home">Materiais</a>
   </div>
   <button class="nav-hamburger" aria-label="Menu" aria-expanded="false">☰</button>
 </nav>
 <div class="nav-mobile">
-  <a href="#jornada" data-page="home">Jornada</a>
-  <a href="pages/grupos.html" data-page="grupos">Grupos</a>
-  <a href="mbti_grupo.html" data-page="mbti">Personalidades</a>
-  <a href="pages/materiais.html" data-page="materiais">Materiais</a>
+  <a href="#o-time">O Time</a>
+  <a href="#metodologia">Metodologia</a>
+  <a href="#jornada">Jornada</a>
+  <a href="#materiais">Materiais</a>
 </div>
 
-<!-- HERO -->
+<!-- ══ HERO ══════════════════════════════════════════════ -->
 <section class="hero">
-  <div class="hero-inner">
-    <div class="hero-label">FLOW · CP2B · Karina</div>
-    <h1>Uma <em>jornada</em> de empreendedorismo</h1>
-    <p class="hero-sub">
-      17 participantes, 6 grupos, 2 dias intensivos. Uma experiência de diagnóstico, colaboração e descoberta através da metodologia FLOW e da Cadeia de Valor.
+  <div class="container hero-inner">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Empreendedorismo para Pesquisadores · CP2B · 2026
+    </div>
+    <div class="hero-logo">F. L. O. W.</div>
+    <div class="hero-subtitle">Da bancada ao mercado.</div>
+    <p class="hero-mission">
+      "Vamos juntos e juntas numa jornada entre a bancada e o mercado."
     </p>
     <div class="hero-ctas">
-      <a href="#jornada" class="btn btn-primary">Ver a Jornada</a>
-      <a href="pages/materiais.html" class="btn btn-outline">Explorar Materiais</a>
+      <a href="#o-time" class="btn btn-primary">Conhecer o Time</a>
+      <a href="#jornada" class="btn btn-outline">Nossa Jornada</a>
+    </div>
+    <div class="hero-ki">
+      <div class="ki-mark">Ki</div>
+      <div class="ki-tagline">Tudo que flui, <strong>cresce.</strong></div>
     </div>
   </div>
 </section>
 
 <div class="container">
 
-  <!-- STATS STRIP -->
-  <div class="stats-strip">
-    <div class="stat-item">
-      <div class="stat-number">17</div>
-      <div class="stat-label">Participantes</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">6</div>
-      <div class="stat-label">Grupos</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">2</div>
-      <div class="stat-label">Dias Intensivos</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">8</div>
-      <div class="stat-label">Tipos MBTI</div>
+<!-- STATS -->
+<div class="stats-strip reveal">
+  <div class="stat-item">
+    <div class="stat-number">17</div>
+    <div class="stat-label">Pesquisadores</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">10</div>
+    <div class="stat-label">Módulos</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">2</div>
+    <div class="stat-label">Concluídos</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">8</div>
+    <div class="stat-label">Tipos MBTI</div>
+  </div>
+</div>
+
+<!-- ══ O TIME ═════════════════════════════════════════════ -->
+<section id="o-time" style="scroll-margin-top: var(--nav-height); padding: 80px 0;">
+
+  <div class="section-header reveal">
+    <div class="mono">O Time</div>
+    <h2>Quem são os <em>pesquisadores</em>?</h2>
+  </div>
+
+  <!-- Group photo -->
+  <div class="team-photo-wrap reveal lightbox-trigger">
+    <img src="assets/img/foto_grupo_dia1.jpg" alt="Foto do grupo — Dia 1 FLOW">
+    <div class="team-photo-caption">
+      "Errar juntos, aprender junto." — Dia 1 · 20 de março de 2026
     </div>
   </div>
 
-  <!-- ABOUT -->
-  <div class="about-grid">
-    <div class="about-text">
-      <div class="mono" style="margin-bottom:14px;">Sobre o Curso</div>
-      <h2>Metodologia <em>CP2B</em> e Cadeia de Valor</h2>
-      <p>
-        O FLOW é um programa de empreendedorismo facilitado por Karina, desenhado para desenvolver a capacidade de identificar problemas reais dentro de cadeias de produção e propor soluções com impacto.
-      </p>
-      <p>
-        Ao longo de dois dias, os participantes mergulharam em dinâmicas de autoconhecimento, mapeamento de cadeia de valor e elaboração de propostas de problema usando o framework CP2B.
-      </p>
-    </div>
-    <div>
-      <div class="mono" style="margin-bottom:14px;">Ferramentas Utilizadas</div>
-      <div class="card visible" style="margin-bottom:12px;">
-        <div style="font-size:13px; font-weight:500; margin-bottom:6px;">Miro</div>
-        <div style="font-size:13px; color:var(--muted);">Colaboração visual em tempo real — quadros de dinâmicas, mapeamento e problema individual</div>
-      </div>
-      <div class="card visible" style="margin-bottom:12px;">
-        <div style="font-size:13px; font-weight:500; margin-bottom:6px;">MBTI</div>
-        <div style="font-size:13px; color:var(--muted);">Análise de personalidade para entender as dinâmicas e padrões do grupo</div>
-      </div>
-      <div class="card visible">
-        <div style="font-size:13px; font-weight:500; margin-bottom:6px;">Framework CP2B</div>
-        <div style="font-size:13px; color:var(--muted);">Estrutura de diagnóstico e análise de problemas na cadeia de produção</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- TIMELINE -->
-  <div id="jornada" style="scroll-margin-top: var(--nav-height);">
-    <div class="section-header">
-      <div class="mono">A Jornada</div>
-      <h2>Dois dias que <em>definiram</em> o grupo</h2>
-    </div>
-  </div>
-
-  <div class="timeline">
-    <!-- DAY 1 -->
-    <div class="timeline-node day1 card">
-      <div class="timeline-dot"></div>
-      <div class="timeline-meta">Dia 1</div>
-      <div class="timeline-title">Diagnóstico e Descoberta</div>
-      <div class="timeline-desc">
-        O primeiro dia foi marcado pelo encontro do grupo: check-in emocional no Miro, construção de nuvens de palavras e introdução à metodologia FLOW e ao framework CP2B.
-      </div>
-      <ul class="timeline-bullets">
-        <li>Check-in emocional (Feelings Board)</li>
-        <li>Nuvem de palavras coletiva</li>
-        <li>Introdução à metodologia FLOW</li>
-        <li>Foto do grupo</li>
-      </ul>
-      <a href="pages/dia1.html" class="btn btn-outline">Ver Dia 1 completo →</a>
-    </div>
-
-    <!-- DAY 2 -->
-    <div class="timeline-node day2 card">
-      <div class="timeline-dot"></div>
-      <div class="timeline-meta">Dia 2</div>
-      <div class="timeline-title">Cadeia de Valor e Propostas</div>
-      <div class="timeline-desc">
-        No segundo dia, os grupos aprofundaram a análise da cadeia de produção, identificaram problemas localizados e cada participante elaborou sua proposta individual de problema no Miro.
-      </div>
-      <ul class="timeline-bullets">
-        <li>Mapeamento da Cadeia de Valor</li>
-        <li>Framework CP2B</li>
-        <li>Criação de cards de problema</li>
-        <li>Propostas individuais no Miro</li>
-      </ul>
-      <a href="pages/dia2.html" class="btn btn-outline">Ver Dia 2 completo →</a>
-    </div>
-  </div>
-
-  <!-- GROUPS -->
-  <div id="grupos" style="scroll-margin-top: var(--nav-height);">
-    <div class="section-header">
-      <div class="mono">Os Grupos</div>
-      <h2>17 participantes, <em>6 visões</em></h2>
-    </div>
-  </div>
-
-  <div class="grupos-grid" style="margin-bottom:32px;">
-    <div class="grupo-card">
-      <div class="grupo-number">Grupo 01</div>
+  <!-- Groups grid -->
+  <div class="grupos-grid" style="margin-bottom: 32px;">
+    <div class="grupo-card reveal">
+      <div class="grupo-num">Grupo 01</div>
       <h3>Grupo 1</h3>
       <div class="chips">
         <span class="chip">Jessica</span>
@@ -519,8 +716,8 @@
         <span class="chip">Renata R.</span>
       </div>
     </div>
-    <div class="grupo-card">
-      <div class="grupo-number">Grupo 02</div>
+    <div class="grupo-card reveal">
+      <div class="grupo-num">Grupo 02</div>
       <h3>Grupo 2</h3>
       <div class="chips">
         <span class="chip">Amanda</span>
@@ -528,8 +725,8 @@
         <span class="chip">Simone</span>
       </div>
     </div>
-    <div class="grupo-card">
-      <div class="grupo-number">Grupo 03</div>
+    <div class="grupo-card reveal">
+      <div class="grupo-num">Grupo 03</div>
       <h3>Grupo 3</h3>
       <div class="chips">
         <span class="chip">Bruna</span>
@@ -537,8 +734,8 @@
         <span class="chip">Sofia</span>
       </div>
     </div>
-    <div class="grupo-card">
-      <div class="grupo-number">Grupo 04</div>
+    <div class="grupo-card reveal">
+      <div class="grupo-num">Grupo 04</div>
       <h3>Grupo 4</h3>
       <div class="chips">
         <span class="chip">Fabiane</span>
@@ -546,8 +743,8 @@
         <span class="chip">Renata B.</span>
       </div>
     </div>
-    <div class="grupo-card">
-      <div class="grupo-number">Grupo 05</div>
+    <div class="grupo-card reveal">
+      <div class="grupo-num">Grupo 05</div>
       <h3>Grupo 5</h3>
       <div class="chips">
         <span class="chip">Ana Beatriz</span>
@@ -555,8 +752,8 @@
         <span class="chip">Lucely</span>
       </div>
     </div>
-    <div class="grupo-card">
-      <div class="grupo-number">Grupo 06</div>
+    <div class="grupo-card reveal">
+      <div class="grupo-num">Grupo 06</div>
       <h3>Grupo 6</h3>
       <div class="chips">
         <span class="chip">Denis</span>
@@ -565,61 +762,356 @@
     </div>
   </div>
 
-  <div style="text-align:center; margin-bottom:80px;">
-    <a href="pages/grupos.html" class="btn btn-outline">Ver todos os problemas e boards →</a>
+  <div style="text-align:center; margin-bottom: 40px;">
+    <a href="pages/grupos.html" class="btn btn-ghost">Ver problemas identificados →</a>
   </div>
 
-  <!-- MBTI TEASER -->
-  <div id="personalidades" style="scroll-margin-top: var(--nav-height);">
-    <div class="section-header">
-      <div class="mono">Personalidades</div>
-      <h2>Quem somos <em>como grupo</em>?</h2>
-    </div>
-  </div>
-
-  <div class="mbti-teaser card">
-    <div class="mbti-teaser-left">
-      <h2>Análise <em>MBTI</em> do Grupo</h2>
-      <p>
-        17 participantes, 8 tipos distintos. O grupo é predominantemente Intuitivo-Sentimental (NF), com forte orientação extrovertida e julgadora — um grupo de idealizadores e facilitadores natos.
-      </p>
-      <div class="mbti-mini-bars">
-        <div class="mini-bar-row">
-          <div class="mini-bar-label">Extroversão <span>71%</span></div>
-          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:71%;background:var(--accent2)"></div></div>
+  <!-- MBTI Teaser -->
+  <div class="mbti-teaser reveal">
+    <div>
+      <h3>Quem somos como <em>grupo</em>?</h3>
+      <p>17 participantes, 8 tipos MBTI distintos. O grupo é predominantemente Intuitivo-Sentimental (NF) — idealizadores e facilitadores natos, com forte orientação extrovertida.</p>
+      <div class="mbti-bars">
+        <div class="bar-row">
+          <div class="bar-label">Extroversão <span>71%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:71%; background:var(--purple);"></div></div>
         </div>
-        <div class="mini-bar-row">
-          <div class="mini-bar-label">Intuição <span>94%</span></div>
-          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:94%;background:var(--accent)"></div></div>
+        <div class="bar-row">
+          <div class="bar-label">Intuição <span>94%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:94%; background:var(--coral);"></div></div>
         </div>
-        <div class="mini-bar-row">
-          <div class="mini-bar-label">Sentimento <span>59%</span></div>
-          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:59%;background:var(--accent3)"></div></div>
+        <div class="bar-row">
+          <div class="bar-label">Sentimento <span>59%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:59%; background:var(--coral);"></div></div>
         </div>
-        <div class="mini-bar-row">
-          <div class="mini-bar-label">Julgamento <span>76%</span></div>
-          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:76%;background:#c8c07e"></div></div>
+        <div class="bar-row">
+          <div class="bar-label">Julgamento <span>76%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:76%; background:var(--lime);"></div></div>
         </div>
       </div>
-      <a href="mbti_grupo.html" class="btn btn-primary">Ver análise completa →</a>
+      <a href="mbti_grupo.html" class="btn btn-purple">Ver análise completa →</a>
     </div>
     <div class="mbti-badge">
-      <div class="mbti-badge-label">Tipo Modal</div>
+      <div class="mbti-badge-lbl">Tipo Modal</div>
       <div class="mbti-badge-type">ENFJ</div>
       <div class="mbti-badge-name">O Protagonista</div>
     </div>
   </div>
 
-  <!-- MATERIAIS -->
-  <div id="materiais" style="scroll-margin-top: var(--nav-height);">
-    <div class="section-header">
-      <div class="mono">Materiais</div>
-      <h2>Referências do <em>Curso</em></h2>
+</section>
+
+<hr class="divider">
+
+<!-- ══ METODOLOGIA ════════════════════════════════════════ -->
+<section id="metodologia" style="scroll-margin-top: var(--nav-height); padding: 80px 0;">
+
+  <div class="section-header reveal">
+    <div class="mono">A Metodologia</div>
+    <h2>O que é o <em>FLOW</em>?</h2>
+  </div>
+
+  <!-- Purple hero band -->
+  <div class="method-hero reveal">
+    <div class="method-hero-label">Programa Ki · 2026</div>
+    <div class="method-hero-title">F. L. O. W.</div>
+    <div class="method-hero-sub">Empreendedorismo para Pesquisadores</div>
+    <p class="method-hero-mission">
+      Uma jornada estruturada para transformar pesquisa científica em impacto real de mercado. Do problema ao pitch — com método, comunidade e prática.
+    </p>
+  </div>
+
+  <!-- Infinity loop -->
+  <div class="flow-loop reveal">
+    <div class="flow-loop-label">O Modelo FLOW</div>
+    <div class="flow-loop-title">Founder + Business em ciclo contínuo</div>
+    <div class="loop-diagram">
+      <div class="loop-side">
+        <div class="loop-side-label">Founder</div>
+        <div class="loop-circle">🧠</div>
+      </div>
+      <div class="loop-connector">∞</div>
+      <div class="loop-side">
+        <div class="loop-circle">🚀</div>
+        <div class="loop-side-label">Business</div>
+      </div>
+    </div>
+    <div class="loop-cycle">
+      <span class="cycle-pill">Aprender</span>
+      <span class="cycle-arrow">→</span>
+      <span class="cycle-pill">Ajustar</span>
+      <span class="cycle-arrow">→</span>
+      <span class="cycle-pill">Agir</span>
     </div>
   </div>
 
-  <div class="materiais-grid">
-    <div class="pdf-card card">
+  <!-- Philosophy contrasts -->
+  <div class="reveal" style="margin-bottom: 16px;">
+    <p class="label" style="margin-bottom: 16px; display:block;">Como vamos trabalhar aqui</p>
+    <div class="philosophy-grid">
+      <div class="philo-card">
+        <span class="philo-old">Curso</span>
+        <span class="philo-arrow">→</span>
+        <span class="philo-new">Jornada</span>
+      </div>
+      <div class="philo-card">
+        <span class="philo-old">Obrigação</span>
+        <span class="philo-arrow">→</span>
+        <span class="philo-new">Presença</span>
+      </div>
+      <div class="philo-card">
+        <span class="philo-old">Erro</span>
+        <span class="philo-arrow">→</span>
+        <span class="philo-new">Experiência</span>
+      </div>
+      <div class="philo-card">
+        <span class="philo-old">Ensinar</span>
+        <span class="philo-arrow">→</span>
+        <span class="philo-new">Aprender junto</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Micro/Médio/Macro -->
+  <div class="mmm-card reveal">
+    <div class="mmm-title">Micro · Médio · Macro</div>
+    <div class="mmm-sub">Treinar a mentalidade empreendedora</div>
+    <div class="mmm-levels">
+      <div class="mmm-level">
+        <span class="mmm-level-tag">Micro</span>
+        <span class="mmm-level-q">Qual é a parte específica da sua pesquisa? Descreva seu modelo, desenvolvimento ou otimização.</span>
+      </div>
+      <div class="mmm-level">
+        <span class="mmm-level-tag">Médio</span>
+        <span class="mmm-level-q">Para que isso serve dentro de um processo maior? O que isso melhora, acelera ou torna possível?</span>
+      </div>
+      <div class="mmm-level">
+        <span class="mmm-level-tag">Macro</span>
+        <span class="mmm-level-q">Que problema real isso resolve? Para quem isso importa? Que impacto isso pode gerar?</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<hr class="divider">
+
+<!-- ══ NOSSA JORNADA ══════════════════════════════════════ -->
+<section id="jornada" style="scroll-margin-top: var(--nav-height); padding: 80px 0;">
+
+  <div class="section-header reveal">
+    <div class="mono">Nossa Jornada</div>
+    <h2>O mapa do <em>nosso caminho</em></h2>
+  </div>
+
+  <!-- Progress banner -->
+  <div class="progress-banner reveal">
+    <div class="progress-text">
+      <h3>Em andamento</h3>
+      <p>2 de 10 encontros concluídos · Próximo: Foundation: Problema · 27/mar</p>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <div class="progress-pct">20% da jornada</div>
+    </div>
+  </div>
+
+  <!-- 10 steps -->
+  <div class="journey-list reveal">
+
+    <div class="journey-step">
+      <div class="journey-step-line">
+        <div class="journey-dot done">✓</div>
+        <div class="journey-connector"></div>
+      </div>
+      <div class="journey-content">
+        <div class="journey-meta">
+          <span class="journey-date">20/mar</span>
+          <span class="journey-badge badge-presencial">Presencial</span>
+        </div>
+        <div class="journey-title">01 · Masterclass</div>
+        <div class="journey-theme">Da Pesquisa ao Problema do Mercado</div>
+      </div>
+    </div>
+
+    <div class="journey-step">
+      <div class="journey-step-line">
+        <div class="journey-dot done">✓</div>
+        <div class="journey-connector"></div>
+      </div>
+      <div class="journey-content">
+        <div class="journey-meta">
+          <span class="journey-date">20/mar</span>
+          <span class="journey-badge badge-presencial">Presencial</span>
+        </div>
+        <div class="journey-title">02 · Founder: Identidade e Mindset</div>
+        <div class="journey-theme">Quem é o fundador-pesquisador?</div>
+      </div>
+    </div>
+
+    <div class="journey-step">
+      <div class="journey-step-line">
+        <div class="journey-dot current">→</div>
+        <div class="journey-connector"></div>
+      </div>
+      <div class="journey-content">
+        <div class="journey-meta">
+          <span class="journey-date">27/mar</span>
+          <span class="journey-badge badge-online">Online</span>
+          <span class="journey-badge badge-atual">Próximo</span>
+        </div>
+        <div class="journey-title">03 · Foundation: Problema</div>
+        <div class="journey-theme">Identificando oportunidades reais</div>
+      </div>
+    </div>
+
+    <div class="journey-step">
+      <div class="journey-step-line">
+        <div class="journey-dot future">04</div>
+        <div class="journey-connector"></div>
+      </div>
+      <div class="journey-content">
+        <div class="journey-meta">
+          <span class="journey-date">10/abr</span>
+          <span class="journey-badge badge-online">Online</span>
+        </div>
+        <div class="journey-title">04 · Learning: Validação</div>
+        <div class="journey-theme">Conversas que revelam a verdade do mercado</div>
+      </div>
+    </div>
+
+    <div class="journey-step">
+      <div class="journey-step-line">
+        <div class="journey-dot future">05</div>
+        <div class="journey-connector"></div>
+      </div>
+      <div class="journey-content">
+        <div class="journey-meta">
+          <span class="journey-date">17/abr</span>
+          <span class="journey-badge badge-online">Online</span>
+        </div>
+        <div class="journey-title">05 · Learning: MVP</div>
+        <div class="journey-theme">Testar para aprender</div>
+      </div>
+    </div>
+
+    <div class="journey-step">
+      <div class="journey-step-line">
+        <div class="journey-dot future">06</div>
+        <div class="journey-connector"></div>
+      </div>
+      <div class="journey-content">
+        <div class="journey-meta">
+          <span class="journey-date">24/abr</span>
+          <span class="journey-badge badge-presencial">Presencial</span>
+        </div>
+        <div class="journey-title">06 · Owning: Modelo de Negócio</div>
+        <div class="journey-theme">Transformando solução em estrutura</div>
+      </div>
+    </div>
+
+    <div class="journey-step">
+      <div class="journey-step-line">
+        <div class="journey-dot future">07</div>
+        <div class="journey-connector"></div>
+      </div>
+      <div class="journey-content">
+        <div class="journey-meta">
+          <span class="journey-date">08/mai</span>
+          <span class="journey-badge badge-presencial">Presencial</span>
+        </div>
+        <div class="journey-title">07 · Learning: Mercado e Ecossistema</div>
+        <div class="journey-theme">Estruturando uma deep tech e fomentos</div>
+      </div>
+    </div>
+
+    <div class="journey-step">
+      <div class="journey-step-line">
+        <div class="journey-dot future">08</div>
+        <div class="journey-connector"></div>
+      </div>
+      <div class="journey-content">
+        <div class="journey-meta">
+          <span class="journey-date">08/mai</span>
+          <span class="journey-badge badge-presencial">Presencial</span>
+        </div>
+        <div class="journey-title">08 · Owning: Narrativa e Pitch</div>
+        <div class="journey-theme">Clareza que gera conexão e decisão</div>
+      </div>
+    </div>
+
+    <div class="journey-step">
+      <div class="journey-step-line">
+        <div class="journey-dot future">09</div>
+        <div class="journey-connector"></div>
+      </div>
+      <div class="journey-content">
+        <div class="journey-meta">
+          <span class="journey-date">15/mai</span>
+          <span class="journey-badge badge-online">Online</span>
+        </div>
+        <div class="journey-title">09 · Work: Roadmap & Execução</div>
+        <div class="journey-theme">Estratégia que vira ação</div>
+      </div>
+    </div>
+
+    <div class="journey-step">
+      <div class="journey-step-line">
+        <div class="journey-dot future">🏁</div>
+        <div class="journey-connector"></div>
+      </div>
+      <div class="journey-content">
+        <div class="journey-meta">
+          <span class="journey-date">22/mai</span>
+          <span class="journey-badge badge-presencial">Presencial</span>
+        </div>
+        <div class="journey-title">10 · Pitch Day & Encerramento</div>
+        <div class="journey-theme">Síntese, validação e próximos passos</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Einstein quote -->
+  <div class="quote-card reveal">
+    <div class="quote-text">"Uma pessoa que nunca cometeu um erro, nunca tentou algo novo."</div>
+    <div class="quote-author">Albert Einstein</div>
+  </div>
+
+</section>
+
+<hr class="divider">
+
+<!-- ══ MATERIAIS ══════════════════════════════════════════ -->
+<section id="materiais" style="scroll-margin-top: var(--nav-height); padding: 80px 0;">
+
+  <div class="section-header reveal">
+    <div class="mono">Materiais</div>
+    <h2>Slides e <em>recursos</em> do curso</h2>
+  </div>
+
+  <!-- Slide thumbnails -->
+  <p class="label" style="margin-bottom: 16px; display:block;">Apresentações das Aulas</p>
+  <div class="slide-thumbs reveal">
+    <div class="slide-thumb lightbox-trigger">
+      <img src="assets/img/slide_dia1_capa.png" alt="F.L.O.W. — Dia 1">
+      <div class="slide-thumb-cap">
+        Dia 1 · Masterclass + Identidade
+        <span>46 slides</span>
+      </div>
+    </div>
+    <div class="slide-thumb lightbox-trigger">
+      <img src="assets/img/slide_dia2_capa.png" alt="F.L.O.W. — Dia 2">
+      <div class="slide-thumb-cap">
+        Dia 2 · Foundation: Problema
+        <span>21 slides</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDFs -->
+  <p class="label" style="margin-bottom: 16px; display:block; margin-top: 40px;">Materiais para Download</p>
+  <div class="pdf-grid reveal">
+    <div class="pdf-card">
       <div class="pdf-icon">PDF</div>
       <div class="pdf-meta">
         <div class="pdf-title">Conteúdo FLOW — Dia 1</div>
@@ -628,10 +1120,10 @@
       </div>
       <div class="pdf-actions">
         <a class="btn btn-primary" href="pdfs/curso/FLOW_CP2B_D1.pdf" target="_blank">Abrir</a>
-        <a class="btn btn-ghost" href="pdfs/curso/FLOW_CP2B_D1.pdf" download>Baixar</a>
+        <a class="btn btn-ghost" href="pdfs/curso/FLOW_CP2B_D1.pdf" download>↓</a>
       </div>
     </div>
-    <div class="pdf-card card">
+    <div class="pdf-card">
       <div class="pdf-icon">PDF</div>
       <div class="pdf-meta">
         <div class="pdf-title">Conteúdo do Curso — Dia 2</div>
@@ -640,10 +1132,10 @@
       </div>
       <div class="pdf-actions">
         <a class="btn btn-primary" href="pdfs/curso/Ki_Conteudo_CP2B_D2.pdf" target="_blank">Abrir</a>
-        <a class="btn btn-ghost" href="pdfs/curso/Ki_Conteudo_CP2B_D2.pdf" download>Baixar</a>
+        <a class="btn btn-ghost" href="pdfs/curso/Ki_Conteudo_CP2B_D2.pdf" download>↓</a>
       </div>
     </div>
-    <div class="pdf-card card">
+    <div class="pdf-card">
       <div class="pdf-icon">PDF</div>
       <div class="pdf-meta">
         <div class="pdf-title">Cadeia de Valor</div>
@@ -655,7 +1147,7 @@
         <button class="btn btn-ghost" data-pdf-embed="pdfs/curso/CADEIA_DE_VALOR.pdf">Visualizar</button>
       </div>
     </div>
-    <div class="pdf-card card">
+    <div class="pdf-card">
       <div class="pdf-icon">PDF</div>
       <div class="pdf-meta">
         <div class="pdf-title">CP2B — Cadeia 2B</div>
@@ -669,25 +1161,39 @@
     </div>
   </div>
 
-  <div style="text-align:center; margin-bottom:80px;">
+  <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 8px;">
     <a href="pages/materiais.html" class="btn btn-outline">Ver todos os materiais →</a>
+    <a href="pages/grupos.html" class="btn btn-ghost">Ver Miro boards dos grupos →</a>
   </div>
 
-</div><!-- /container -->
+</section>
+</div>
 
 <!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="inner">
-      <div class="footer-brand">FLOW</div>
-      <div class="footer-meta">
-        Curso de Empreendedorismo · Karina<br>
-        CP2B · 17 Participantes · 6 Grupos
+      <div>
+        <div class="footer-brand">F.L.O.W.</div>
+        <div class="footer-tagline">Empreendedorismo para Pesquisadores · <strong>Ki</strong></div>
+      </div>
+      <div class="footer-tagline" style="text-align:right;">
+        CP2B · 17 Pesquisadores · 10 Módulos<br>
+        20/mar → 22/mai · 2026
       </div>
     </div>
   </div>
 </footer>
 
 <script src="assets/js/flow.js"></script>
+<script>
+  // Scroll reveal for .reveal elements
+  (function() {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  })();
+</script>
 </body>
 </html>
