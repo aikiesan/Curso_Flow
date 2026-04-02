@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil MBTI do Grupo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --surface: #16161a;
+    --surface2: #1e1e24;
+    --border: #2a2a35;
+    --accent: #c8a96e;
+    --accent2: #7eb8c8;
+    --accent3: #c87e9a;
+    --text: #e8e8f0;
+    --muted: #888899;
+    --E: #7eb8c8;
+    --I: #9b8fc8;
+    --N: #c8a96e;
+    --S: #7ec8a0;
+    --F: #c87e9a;
+    --T: #7ea8c8;
+    --J: #c8c07e;
+    --P: #c89a7e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 24px;
+    background-image: radial-gradient(ellipse at 20% 10%, #1a1a2e 0%, transparent 50%),
+                      radial-gradient(ellipse at 80% 90%, #1a1220 0%, transparent 50%);
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .header .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .header h1 em { font-style: italic; color: var(--accent); }
+  .header .subtitle {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+  }
+
+  /* GRID LAYOUT */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+  @media(max-width: 640px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  /* STAT BIG */
+  .stat-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* TYPE DOMINANTE */
+  .type-hero {
+    text-align: center;
+    padding: 28px 20px;
+  }
+  .type-badge {
+    display: inline-block;
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    color: var(--accent);
+    letter-spacing: 6px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .type-desc { font-size: 13px; color: var(--muted); }
+
+  /* BAR CHART — tipos */
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+  .bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    width: 42px;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.2s cubic-bezier(.16,1,.3,1);
+  }
+  .bar-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    width: 36px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* DIMENSION GAUGE */
+  .dim-block { margin-bottom: 16px; }
+  .dim-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+  .dim-left { color: var(--text); }
+  .dim-right { color: var(--muted); }
+  .dim-track {
+    height: 10px;
+    background: var(--surface2);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+  }
+  .dim-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 1.4s cubic-bezier(.16,1,.3,1);
+  }
+  .dim-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-top: 4px;
+    color: var(--muted);
+  }
+
+  /* INSIGHT CARDS */
+  .insight {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .insight-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    width: 36px;
+    text-align: center;
+    margin-top: 1px;
+  }
+  .insight-title {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .insight-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* NF / NT / SF / ST quadrants */
+  .quad-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .quad {
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .quad-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .quad-name { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .quad-n {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+  }
+  .quad-pct { font-size: 11px; color: var(--muted); }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 32px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* PERSONAS */
+  .persona-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    margin: 3px;
+    border: 1px solid;
+  }
+
+  /* ANIMATION */
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(18px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.10s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.20s; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="label">Análise de Personalidade · MBTI · n = 17</div>
+    <h1>Perfil do <em>Grupo</em></h1>
+    <p class="subtitle">Distribuição, tendências e dinâmica coletiva</p>
+  </div>
+
+  <!-- ROW 1: stats rápidos -->
+  <div class="grid-4">
+    <div class="card" style="animation-delay:0.05s">
+      <div class="card-title">Participantes</div>
+      <div class="stat-big">17</div>
+      <div class="stat-label">registros válidos</div>
+    </div>
+    <div class="card" style="animation-delay:0.10s">
+      <div class="card-title">Tipos distintos</div>
+      <div class="stat-big">8</div>
+      <div class="stat-label">de 16 possíveis</div>
+    </div>
+    <div class="card" style="animation-delay:0.15s">
+      <div class="card-title">Tipo mais frequente</div>
+      <div class="stat-big" style="font-size:36px; letter-spacing:3px">ENFJ</div>
+      <div class="stat-label">6 pessoas · 35,3%</div>
+    </div>
+    <div class="card" style="animation-delay:0.20s">
+      <div class="card-title">Perfil modal</div>
+      <div class="stat-big" style="font-size:30px; letter-spacing:2px; color: var(--accent2)">EN_J</div>
+      <div class="stat-label">padrão dominante</div>
+    </div>
+  </div>
+
+  <!-- ROW 2: distribuição tipos + dimensões -->
+  <div class="grid-2" style="margin-bottom:16px">
+
+    <!-- Distribuição por tipo -->
+    <div class="card" style="animation-delay:0.25s">
+      <div class="card-title">Distribuição por tipo</div>
+      <div id="bars"></div>
+    </div>
+
+    <!-- Dimensões -->
+    <div class="card" style="animation-delay:0.30s">
+      <div class="card-title">Dimensões dicotômicas</div>
+      <div id="dims"></div>
+    </div>
+  </div>
+
+  <!-- ROW 3: quadrantes temperamento + tipo dominante -->
+  <div class="grid-2">
+    <div class="card" style="animation-delay:0.35s">
+      <div class="card-title">Quadrantes de temperamento</div>
+      <div class="quad-grid">
+        <div class="quad" style="background: #1c1a28;">
+          <div class="quad-label" style="color:#c87e9a">NF</div>
+          <div class="quad-name">Idealistas</div>
+          <div class="quad-n" style="color:#c87e9a">11</div>
+          <div class="quad-pct">64,7%</div>
+        </div>
+        <div class="quad" style="background: #1a1c28;">
+          <div class="quad-label" style="color:#7ea8c8">NT</div>
+          <div class="quad-name">Racionais</div>
+          <div class="quad-n" style="color:#7ea8c8">5</div>
+          <div class="quad-pct">29,4%</div>
+        </div>
+        <div class="quad" style="background: #1a2018;">
+          <div class="quad-label" style="color:#7ec8a0">SF</div>
+          <div class="quad-name">Guardiões</div>
+          <div class="quad-n" style="color:#7ec8a0">1</div>
+          <div class="quad-pct">5,9%</div>
+        </div>
+        <div class="quad" style="background: #1c1a18; opacity:0.5;">
+          <div class="quad-label" style="color:#888">ST</div>
+          <div class="quad-name">Artesãos</div>
+          <div class="quad-n" style="color:#888">0</div>
+          <div class="quad-pct">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card type-hero" style="animation-delay:0.40s; background: linear-gradient(135deg, #16161a 0%, #1e1624 100%);">
+      <div class="card-title">Personalidade coletiva</div>
+      <div class="type-badge">ENFJ</div>
+      <div style="font-size:13px; color: var(--accent); margin: 6px 0 10px; font-family:'DM Mono',monospace; letter-spacing:0.1em">O Protagonista</div>
+      <div class="type-desc" style="line-height:1.6; max-width: 220px; margin: 0 auto;">
+        Grupo orientado a causas coletivas, com forte capacidade de articulação, visão sistêmica e tomada de decisão. A identidade coletiva converge para a liderança inspiradora e o engajamento com propósito.
+      </div>
+      <div style="margin-top: 16px;">
+        <span class="persona-chip" style="color: var(--E); border-color: var(--E)">Extrovertido 71%</span>
+        <span class="persona-chip" style="color: var(--N); border-color: var(--N)">Intuitivo 94%</span>
+        <span class="persona-chip" style="color: var(--F); border-color: var(--F)">Feeling 59%</span>
+        <span class="persona-chip" style="color: var(--J); border-color: var(--J)">Julgador 76%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSIGHTS -->
+  <div class="section-title">Análise interpretativa</div>
+
+  <div class="insight" style="animation-delay:0.45s; border-left: 3px solid #7eb8c8;">
+    <div class="insight-icon">🔭</div>
+    <div>
+      <div class="insight-title">Visão sistêmica quase universal</div>
+      <div class="insight-text">94% do grupo prefere Intuição sobre Sensing. Isso indica alta capacidade de abstração, pensamento estratégico e orientação para o futuro — mas com risco real de negligenciar detalhes operacionais, dados concretos e execução no curto prazo.</div>
+    </div>
+  </div>
+
+  <div class="insight" style="animation-delay:0.50s; border-left: 3px solid #c87e9a;">
+    <div class="insight-icon">🤝</div>
+    <div>
+      <div class="insight-title">Grupo orientado a pessoas e valores</div>
+      <div class="insight-text">59% F vs 41% T: o grupo toma decisões com forte peso em valores, harmonia e impacto humano. Conflitos interpessoais podem ser difíceis de nomear diretamente; há tendência a buscar consenso e evitar confronto direto.</div>
+    </div>
+  </div>
+
+  <div class="insight" style="animation-delay:0.55s; border-left: 3px solid #c8c07e;">
+    <div class="insight-icon">📋</div>
+    <div>
+      <div class="insight-title">Alta estruturação e fechamento</div>
+      <div class="insight-text">76% J: o grupo prefere planejamento, prazos e decisões claras. Isso favorece entregas e organização, mas pode gerar resistência a mudanças de rota, pivôs rápidos e ambiguidade prolongada.</div>
+    </div>
+  </div>
+
+  <div class="insight" style="animation-delay:0.60s; border-left: 3px solid #c8a96e;">
+    <div class="insight-icon">⚠️</div>
+    <div>
+      <div class="insight-title">Ponto cego coletivo: o concreto</div>
+      <div class="insight-text">Apenas 1 perfil S (ISFJ) em 17 pessoas. O grupo é naturalmente fraco em gestão de detalhes, implementação passo-a-passo e verificação factual. Para projetos complexos, recomenda-se compensar ativamente com checklists, processos estruturados e parceiros operacionais externos.</div>
+    </div>
+  </div>
+
+  <div class="insight" style="animation-delay:0.65s; border-left: 3px solid #7eb8c8;">
+    <div class="insight-icon">🔄</div>
+    <div>
+      <div class="insight-title">Válvulas de pensamento divergente</div>
+      <div class="insight-text">Os 2 ENTPs são os principais agentes de questionamento interno — desafiam premissas e resistem a consensos prematuros. Junto aos 2 INTJs (arquitetos estratégicos), formam um contrapeso analítico valioso ao idealismo do bloco NF dominante.</div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// --- BAR CHART ---
+const types = [
+  { t: 'ENFJ', n: 6, color: '#c87e9a' },
+  { t: 'ENTJ', n: 2, color: '#7ea8c8' },
+  { t: 'INTJ', n: 2, color: '#9b8fc8' },
+  { t: 'INFJ', n: 2, color: '#b87ec8' },
+  { t: 'ENTP', n: 2, color: '#7eb8c8' },
+  { t: 'ENFP', n: 1, color: '#c8a96e' },
+  { t: 'INFP', n: 1, color: '#c8847e' },
+  { t: 'ISFJ', n: 1, color: '#7ec8a0' },
+];
+const total = 17;
+const barsEl = document.getElementById('bars');
+types.forEach(({t, n, color}) => {
+  const pct = (n/total*100).toFixed(1);
+  barsEl.innerHTML += `
+    <div class="bar-row">
+      <span class="bar-label">${t}</span>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:0%; background:${color}" data-w="${pct}"></div>
+      </div>
+      <span class="bar-pct">${pct}%</span>
+    </div>`;
+});
+
+// --- DIMENSION GAUGES ---
+const dims = [
+  { left:'Extroversão (E)', right:'Introversão (I)', lv:71, rv:29, lc:'#7eb8c8', rc:'#9b8fc8' },
+  { left:'Intuição (N)',    right:'Sensing (S)',      lv:94, rv:6,  lc:'#c8a96e', rc:'#7ec8a0' },
+  { left:'Feeling (F)',     right:'Thinking (T)',     lv:59, rv:41, lc:'#c87e9a', rc:'#7ea8c8' },
+  { left:'Judging (J)',     right:'Perceiving (P)',   lv:76, rv:24, lc:'#c8c07e', rc:'#c89a7e' },
+];
+const dimsEl = document.getElementById('dims');
+dims.forEach(({left, right, lv, rv, lc}) => {
+  dimsEl.innerHTML += `
+    <div class="dim-block">
+      <div class="dim-labels">
+        <span class="dim-left">${left}</span>
+        <span class="dim-right">${right}</span>
+      </div>
+      <div class="dim-track">
+        <div class="dim-fill" style="width:0%; background: linear-gradient(90deg, ${lc}, ${lc}cc)" data-w="${lv}"></div>
+      </div>
+      <div class="dim-values"><span>${lv}%</span><span>${rv}%</span></div>
+    </div>`;
+});
+
+// Animate bars and dims after load
+setTimeout(() => {
+  document.querySelectorAll('.bar-fill').forEach(el => {
+    el.style.width = el.dataset.w + '%';
+  });
+  document.querySelectorAll('.dim-fill').forEach(el => {
+    el.style.width = el.dataset.w + '%';
+  });
+}, 300);
+</script>
+</body>
+</html>

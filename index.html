@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLOW — Curso de Empreendedorismo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/flow.css">
+<style>
+  /* INDEX-SPECIFIC STYLES */
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    position: relative;
+  }
+
+  .hero-inner {
+    max-width: 700px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1.08;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.65;
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 80px;
+  }
+
+  .stat-item {
+    background: var(--surface);
+    padding: 28px 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .stat-item.visible { opacity: 1; transform: none; }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* ABOUT TWO-COL */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-bottom: 80px;
+  }
+
+  .about-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 3.5vw, 36px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .about-text h2 em { font-style: italic; color: var(--accent); }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 48px;
+    margin-bottom: 80px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-node {
+    position: relative;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .timeline-node.visible { opacity: 1; transform: none; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -40px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid;
+    background: var(--bg);
+  }
+
+  .timeline-node.day1 .timeline-dot { border-color: var(--day1); box-shadow: 0 0 8px rgba(126,184,200,0.4); }
+  .timeline-node.day2 .timeline-dot { border-color: var(--day2); box-shadow: 0 0 8px rgba(200,169,110,0.4); }
+
+  .timeline-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .timeline-node.day1 .timeline-meta { color: var(--day1); }
+  .timeline-node.day2 .timeline-meta { color: var(--day2); }
+
+  .timeline-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .timeline-desc {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 16px;
+    max-width: 560px;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .timeline-bullets li {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 4px 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* GROUP CARDS */
+  .grupos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 80px;
+  }
+
+  .grupo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.2s;
+  }
+
+  .grupo-card.visible { opacity: 1; transform: none; }
+  .grupo-card:hover { border-color: #3a3a48; }
+
+  .grupo-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .grupo-card:nth-child(1) .grupo-number { color: var(--accent2); }
+  .grupo-card:nth-child(2) .grupo-number { color: var(--accent3); }
+  .grupo-card:nth-child(3) .grupo-number { color: var(--accent); }
+  .grupo-card:nth-child(4) .grupo-number { color: #9b8fc8; }
+  .grupo-card:nth-child(5) .grupo-number { color: #7ec8a0; }
+  .grupo-card:nth-child(6) .grupo-number { color: var(--accent2); }
+
+  .grupo-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  /* MBTI TEASER */
+  .mbti-teaser {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .mbti-teaser.visible { opacity: 1; transform: none; }
+
+  .mbti-teaser-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3vw, 32px);
+    margin-bottom: 12px;
+  }
+
+  .mbti-teaser-left h2 em { font-style: italic; color: var(--accent3); }
+
+  .mbti-teaser-left p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 20px;
+    max-width: 440px;
+  }
+
+  .mbti-mini-bars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+    margin-bottom: 20px;
+  }
+
+  .mini-bar-row { display: flex; flex-direction: column; gap: 4px; }
+
+  .mini-bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .mini-bar-label span { color: var(--text); }
+
+  .mini-bar-track {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .mini-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  .mbti-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    text-align: center;
+    min-width: 160px;
+  }
+
+  .mbti-badge-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .mbti-badge-type {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    color: var(--accent3);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .mbti-badge-name {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* MATERIAIS STRIP */
+  .materiais-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .grupos-grid { grid-template-columns: 1fr 1fr; }
+    .mbti-teaser { grid-template-columns: 1fr; }
+    .mbti-badge { min-width: unset; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    .materiais-grid { grid-template-columns: 1fr; }
+    .mbti-mini-bars { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .grupos-grid { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body data-page="home">
+
+<!-- NAVIGATION -->
+<nav class="site-nav">
+  <a class="nav-logo" href="index.html">FLOW</a>
+  <div class="nav-links">
+    <a href="#jornada" data-page="home">Jornada</a>
+    <a href="pages/grupos.html" data-page="grupos">Grupos</a>
+    <a href="mbti_grupo.html" data-page="mbti">Personalidades</a>
+    <a href="pages/materiais.html" data-page="materiais">Materiais</a>
+  </div>
+  <button class="nav-hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+<div class="nav-mobile">
+  <a href="#jornada" data-page="home">Jornada</a>
+  <a href="pages/grupos.html" data-page="grupos">Grupos</a>
+  <a href="mbti_grupo.html" data-page="mbti">Personalidades</a>
+  <a href="pages/materiais.html" data-page="materiais">Materiais</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">FLOW · CP2B · Karina</div>
+    <h1>Uma <em>jornada</em> de empreendedorismo</h1>
+    <p class="hero-sub">
+      17 participantes, 6 grupos, 2 dias intensivos. Uma experiência de diagnóstico, colaboração e descoberta através da metodologia FLOW e da Cadeia de Valor.
+    </p>
+    <div class="hero-ctas">
+      <a href="#jornada" class="btn btn-primary">Ver a Jornada</a>
+      <a href="pages/materiais.html" class="btn btn-outline">Explorar Materiais</a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat-item">
+      <div class="stat-number">17</div>
+      <div class="stat-label">Participantes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Grupos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Dias Intensivos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Tipos MBTI</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="mono" style="margin-bottom:14px;">Sobre o Curso</div>
+      <h2>Metodologia <em>CP2B</em> e Cadeia de Valor</h2>
+      <p>
+        O FLOW é um programa de empreendedorismo facilitado por Karina, desenhado para desenvolver a capacidade de identificar problemas reais dentro de cadeias de produção e propor soluções com impacto.
+      </p>
+      <p>
+        Ao longo de dois dias, os participantes mergulharam em dinâmicas de autoconhecimento, mapeamento de cadeia de valor e elaboração de propostas de problema usando o framework CP2B.
+      </p>
+    </div>
+    <div>
+      <div class="mono" style="margin-bottom:14px;">Ferramentas Utilizadas</div>
+      <div class="card visible" style="margin-bottom:12px;">
+        <div style="font-size:13px; font-weight:500; margin-bottom:6px;">Miro</div>
+        <div style="font-size:13px; color:var(--muted);">Colaboração visual em tempo real — quadros de dinâmicas, mapeamento e problema individual</div>
+      </div>
+      <div class="card visible" style="margin-bottom:12px;">
+        <div style="font-size:13px; font-weight:500; margin-bottom:6px;">MBTI</div>
+        <div style="font-size:13px; color:var(--muted);">Análise de personalidade para entender as dinâmicas e padrões do grupo</div>
+      </div>
+      <div class="card visible">
+        <div style="font-size:13px; font-weight:500; margin-bottom:6px;">Framework CP2B</div>
+        <div style="font-size:13px; color:var(--muted);">Estrutura de diagnóstico e análise de problemas na cadeia de produção</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div id="jornada" style="scroll-margin-top: var(--nav-height);">
+    <div class="section-header">
+      <div class="mono">A Jornada</div>
+      <h2>Dois dias que <em>definiram</em> o grupo</h2>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <!-- DAY 1 -->
+    <div class="timeline-node day1 card">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">Dia 1</div>
+      <div class="timeline-title">Diagnóstico e Descoberta</div>
+      <div class="timeline-desc">
+        O primeiro dia foi marcado pelo encontro do grupo: check-in emocional no Miro, construção de nuvens de palavras e introdução à metodologia FLOW e ao framework CP2B.
+      </div>
+      <ul class="timeline-bullets">
+        <li>Check-in emocional (Feelings Board)</li>
+        <li>Nuvem de palavras coletiva</li>
+        <li>Introdução à metodologia FLOW</li>
+        <li>Foto do grupo</li>
+      </ul>
+      <a href="pages/dia1.html" class="btn btn-outline">Ver Dia 1 completo →</a>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="timeline-node day2 card">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">Dia 2</div>
+      <div class="timeline-title">Cadeia de Valor e Propostas</div>
+      <div class="timeline-desc">
+        No segundo dia, os grupos aprofundaram a análise da cadeia de produção, identificaram problemas localizados e cada participante elaborou sua proposta individual de problema no Miro.
+      </div>
+      <ul class="timeline-bullets">
+        <li>Mapeamento da Cadeia de Valor</li>
+        <li>Framework CP2B</li>
+        <li>Criação de cards de problema</li>
+        <li>Propostas individuais no Miro</li>
+      </ul>
+      <a href="pages/dia2.html" class="btn btn-outline">Ver Dia 2 completo →</a>
+    </div>
+  </div>
+
+  <!-- GROUPS -->
+  <div id="grupos" style="scroll-margin-top: var(--nav-height);">
+    <div class="section-header">
+      <div class="mono">Os Grupos</div>
+      <h2>17 participantes, <em>6 visões</em></h2>
+    </div>
+  </div>
+
+  <div class="grupos-grid" style="margin-bottom:32px;">
+    <div class="grupo-card">
+      <div class="grupo-number">Grupo 01</div>
+      <h3>Grupo 1</h3>
+      <div class="chips">
+        <span class="chip">Jessica</span>
+        <span class="chip">Lucas</span>
+        <span class="chip">Renata R.</span>
+      </div>
+    </div>
+    <div class="grupo-card">
+      <div class="grupo-number">Grupo 02</div>
+      <h3>Grupo 2</h3>
+      <div class="chips">
+        <span class="chip">Amanda</span>
+        <span class="chip">Luciana</span>
+        <span class="chip">Simone</span>
+      </div>
+    </div>
+    <div class="grupo-card">
+      <div class="grupo-number">Grupo 03</div>
+      <h3>Grupo 3</h3>
+      <div class="chips">
+        <span class="chip">Bruna</span>
+        <span class="chip">Maria Eduarda</span>
+        <span class="chip">Sofia</span>
+      </div>
+    </div>
+    <div class="grupo-card">
+      <div class="grupo-number">Grupo 04</div>
+      <h3>Grupo 4</h3>
+      <div class="chips">
+        <span class="chip">Fabiane</span>
+        <span class="chip">Irina</span>
+        <span class="chip">Renata B.</span>
+      </div>
+    </div>
+    <div class="grupo-card">
+      <div class="grupo-number">Grupo 05</div>
+      <h3>Grupo 5</h3>
+      <div class="chips">
+        <span class="chip">Ana Beatriz</span>
+        <span class="chip">Leonardo</span>
+        <span class="chip">Lucely</span>
+      </div>
+    </div>
+    <div class="grupo-card">
+      <div class="grupo-number">Grupo 06</div>
+      <h3>Grupo 6</h3>
+      <div class="chips">
+        <span class="chip">Denis</span>
+        <span class="chip">Mayara</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-bottom:80px;">
+    <a href="pages/grupos.html" class="btn btn-outline">Ver todos os problemas e boards →</a>
+  </div>
+
+  <!-- MBTI TEASER -->
+  <div id="personalidades" style="scroll-margin-top: var(--nav-height);">
+    <div class="section-header">
+      <div class="mono">Personalidades</div>
+      <h2>Quem somos <em>como grupo</em>?</h2>
+    </div>
+  </div>
+
+  <div class="mbti-teaser card">
+    <div class="mbti-teaser-left">
+      <h2>Análise <em>MBTI</em> do Grupo</h2>
+      <p>
+        17 participantes, 8 tipos distintos. O grupo é predominantemente Intuitivo-Sentimental (NF), com forte orientação extrovertida e julgadora — um grupo de idealizadores e facilitadores natos.
+      </p>
+      <div class="mbti-mini-bars">
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">Extroversão <span>71%</span></div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:71%;background:var(--accent2)"></div></div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">Intuição <span>94%</span></div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:94%;background:var(--accent)"></div></div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">Sentimento <span>59%</span></div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:59%;background:var(--accent3)"></div></div>
+        </div>
+        <div class="mini-bar-row">
+          <div class="mini-bar-label">Julgamento <span>76%</span></div>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:76%;background:#c8c07e"></div></div>
+        </div>
+      </div>
+      <a href="mbti_grupo.html" class="btn btn-primary">Ver análise completa →</a>
+    </div>
+    <div class="mbti-badge">
+      <div class="mbti-badge-label">Tipo Modal</div>
+      <div class="mbti-badge-type">ENFJ</div>
+      <div class="mbti-badge-name">O Protagonista</div>
+    </div>
+  </div>
+
+  <!-- MATERIAIS -->
+  <div id="materiais" style="scroll-margin-top: var(--nav-height);">
+    <div class="section-header">
+      <div class="mono">Materiais</div>
+      <h2>Referências do <em>Curso</em></h2>
+    </div>
+  </div>
+
+  <div class="materiais-grid">
+    <div class="pdf-card card">
+      <div class="pdf-icon">PDF</div>
+      <div class="pdf-meta">
+        <div class="pdf-title">Conteúdo FLOW — Dia 1</div>
+        <div class="pdf-filename">FLOW_CP2B_D1.pdf</div>
+        <div class="pdf-size">4.8 MB</div>
+      </div>
+      <div class="pdf-actions">
+        <a class="btn btn-primary" href="pdfs/curso/FLOW_CP2B_D1.pdf" target="_blank">Abrir</a>
+        <a class="btn btn-ghost" href="pdfs/curso/FLOW_CP2B_D1.pdf" download>Baixar</a>
+      </div>
+    </div>
+    <div class="pdf-card card">
+      <div class="pdf-icon">PDF</div>
+      <div class="pdf-meta">
+        <div class="pdf-title">Conteúdo do Curso — Dia 2</div>
+        <div class="pdf-filename">Ki_Conteudo_CP2B_D2.pdf</div>
+        <div class="pdf-size">6.0 MB</div>
+      </div>
+      <div class="pdf-actions">
+        <a class="btn btn-primary" href="pdfs/curso/Ki_Conteudo_CP2B_D2.pdf" target="_blank">Abrir</a>
+        <a class="btn btn-ghost" href="pdfs/curso/Ki_Conteudo_CP2B_D2.pdf" download>Baixar</a>
+      </div>
+    </div>
+    <div class="pdf-card card">
+      <div class="pdf-icon">PDF</div>
+      <div class="pdf-meta">
+        <div class="pdf-title">Cadeia de Valor</div>
+        <div class="pdf-filename">CADEIA_DE_VALOR.pdf</div>
+        <div class="pdf-size">113 KB</div>
+      </div>
+      <div class="pdf-actions">
+        <a class="btn btn-primary" href="pdfs/curso/CADEIA_DE_VALOR.pdf" target="_blank">Abrir</a>
+        <button class="btn btn-ghost" data-pdf-embed="pdfs/curso/CADEIA_DE_VALOR.pdf">Visualizar</button>
+      </div>
+    </div>
+    <div class="pdf-card card">
+      <div class="pdf-icon">PDF</div>
+      <div class="pdf-meta">
+        <div class="pdf-title">CP2B — Cadeia 2B</div>
+        <div class="pdf-filename">CP2B_Cadeia_2B.pdf</div>
+        <div class="pdf-size">103 KB</div>
+      </div>
+      <div class="pdf-actions">
+        <a class="btn btn-primary" href="pdfs/curso/CP2B_Cadeia_2B.pdf" target="_blank">Abrir</a>
+        <button class="btn btn-ghost" data-pdf-embed="pdfs/curso/CP2B_Cadeia_2B.pdf">Visualizar</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-bottom:80px;">
+    <a href="pages/materiais.html" class="btn btn-outline">Ver todos os materiais →</a>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="inner">
+      <div class="footer-brand">FLOW</div>
+      <div class="footer-meta">
+        Curso de Empreendedorismo · Karina<br>
+        CP2B · 17 Participantes · 6 Grupos
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/flow.js"></script>
+</body>
+</html>

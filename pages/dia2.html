@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia 2 — Cadeia de Valor · FLOW</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/flow.css">
+<style>
+  .day-accent { color: var(--day2); }
+
+  .content-block {
+    margin-bottom: 64px;
+  }
+
+  .content-block h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3.5vw, 32px);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .content-block h2 em { font-style: italic; color: var(--day2); }
+
+  .content-block p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+    max-width: 680px;
+  }
+
+  /* Activity image */
+  .img-wide {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .img-wide img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.2s;
+  }
+
+  .img-wide:hover img { opacity: 0.9; }
+
+  .img-wide-caption {
+    background: var(--surface);
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* PDF grid */
+  .pdf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  /* Framework steps */
+  .framework-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .framework-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .framework-step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--day2);
+    margin-bottom: 8px;
+  }
+
+  .framework-step h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .framework-step p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+    max-width: none;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a { color: var(--muted); transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--text); }
+  .breadcrumb .sep { color: var(--border); }
+  .breadcrumb .current { color: var(--day2); }
+
+  @media (max-width: 640px) {
+    .pdf-grid { grid-template-columns: 1fr; }
+    .framework-steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-page="dia2">
+
+<!-- NAVIGATION -->
+<nav class="site-nav">
+  <a class="nav-logo" href="../index.html">FLOW</a>
+  <div class="nav-links">
+    <a href="../index.html#jornada" data-page="home">Jornada</a>
+    <a href="grupos.html" data-page="grupos">Grupos</a>
+    <a href="../mbti_grupo.html" data-page="mbti">Personalidades</a>
+    <a href="materiais.html" data-page="materiais">Materiais</a>
+  </div>
+  <button class="nav-hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+<div class="nav-mobile">
+  <a href="../index.html#jornada" data-page="home">Jornada</a>
+  <a href="grupos.html" data-page="grupos">Grupos</a>
+  <a href="../mbti_grupo.html" data-page="mbti">Personalidades</a>
+  <a href="materiais.html" data-page="materiais">Materiais</a>
+</div>
+
+<div class="container" style="padding-top: 48px;">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="../index.html">Flow</a>
+    <span class="sep">·</span>
+    <a href="../index.html#jornada">Jornada</a>
+    <span class="sep">·</span>
+    <span class="current">Dia 2</span>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="mono day-accent">Dia 2</div>
+    <h1>Cadeia de Valor e <em style="font-style:italic; color:var(--day2)">Propostas</em></h1>
+    <p>No segundo dia, os grupos aprofundaram a análise da cadeia de produção, mapearam problemas reais e cada participante elaborou sua proposta individual de problema usando o framework CP2B no Miro.</p>
+  </div>
+
+  <!-- ACTIVITY IMAGE -->
+  <div class="content-block">
+    <div class="mono" style="margin-bottom:16px;">Atividade Prática</div>
+    <h2>Criação de <em>Cards de Problema</em></h2>
+    <p>
+      O exercício central do Dia 2 foi a criação de cards de problema individual. Cada participante mapeou um problema localizado dentro da cadeia de produção do seu contexto, estruturando-o no formato CP2B.
+    </p>
+    <div class="img-wide lightbox-trigger" style="margin-top:24px;">
+      <img src="../assets/img/cards_activity.jpg" alt="CP2B — Criação de Cards de Problema">
+      <div class="img-wide-caption">CP2B · Create Your Cards · Atividade do Dia 2</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- FRAMEWORK -->
+  <div class="content-block">
+    <div class="mono" style="margin-bottom:16px;">Metodologia</div>
+    <h2>O Framework <em>CP2B</em></h2>
+    <p>
+      CP2B (Cadeia de Produção 2B) é a metodologia central do curso FLOW. Ela oferece uma estrutura para identificar, descrever e posicionar problemas dentro de uma cadeia de valor — criando a base para propostas de solução com impacto real.
+    </p>
+
+    <div class="framework-steps">
+      <div class="framework-step">
+        <div class="framework-step-num">01 · Contexto</div>
+        <h4>Identificar o Ambiente</h4>
+        <p>Mapear o setor, a cadeia de produção e os atores envolvidos no contexto do participante.</p>
+      </div>
+      <div class="framework-step">
+        <div class="framework-step-num">02 · Problema</div>
+        <h4>Localizar o Problema</h4>
+        <p>Identificar onde na cadeia de valor o problema se manifesta — qual elo, qual fluxo, qual processo.</p>
+      </div>
+      <div class="framework-step">
+        <div class="framework-step-num">03 · Proposta</div>
+        <h4>Estruturar a Solução</h4>
+        <p>Formatar o problema de maneira clara e acionável, pronta para a próxima etapa de ideação de soluções.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- MATERIAIS DO DIA 2 -->
+  <div class="content-block">
+    <div class="mono" style="margin-bottom:16px;">Materiais de Referência</div>
+    <h2>Conteúdo e <em>Ferramentas</em></h2>
+    <p>
+      Os materiais abaixo foram utilizados durante o Dia 2. O conteúdo do curso aprofunda a metodologia; os PDFs de Cadeia de Valor e CP2B servem como referências de trabalho.
+    </p>
+
+    <div class="pdf-grid">
+      <!-- Large: link only -->
+      <div class="pdf-card card visible">
+        <div class="pdf-icon">PDF</div>
+        <div class="pdf-meta">
+          <div class="pdf-title">Conteúdo do Curso — Dia 2</div>
+          <div class="pdf-filename">Ki_Conteudo_CP2B_D2.pdf</div>
+          <div class="pdf-size">6.0 MB · Arquivo grande</div>
+        </div>
+        <div class="pdf-actions">
+          <a class="btn btn-primary" href="../pdfs/curso/Ki_Conteudo_CP2B_D2.pdf" target="_blank">Abrir</a>
+          <a class="btn btn-ghost" href="../pdfs/curso/Ki_Conteudo_CP2B_D2.pdf" download>Baixar</a>
+        </div>
+      </div>
+
+      <!-- Medium: lazy embed -->
+      <div class="pdf-card card visible">
+        <div class="pdf-icon">PDF</div>
+        <div class="pdf-meta">
+          <div class="pdf-title">Cadeia de Valor</div>
+          <div class="pdf-filename">CADEIA_DE_VALOR.pdf</div>
+          <div class="pdf-size">113 KB</div>
+        </div>
+        <div class="pdf-actions">
+          <a class="btn btn-primary" href="../pdfs/curso/CADEIA_DE_VALOR.pdf" target="_blank">Abrir</a>
+          <button class="btn btn-ghost" data-pdf-embed="../pdfs/curso/CADEIA_DE_VALOR.pdf">Visualizar</button>
+        </div>
+      </div>
+
+      <!-- Medium: lazy embed -->
+      <div class="pdf-card card visible">
+        <div class="pdf-icon">PDF</div>
+        <div class="pdf-meta">
+          <div class="pdf-title">CP2B — Cadeia 2B</div>
+          <div class="pdf-filename">CP2B_Cadeia_2B.pdf</div>
+          <div class="pdf-size">103 KB</div>
+        </div>
+        <div class="pdf-actions">
+          <a class="btn btn-primary" href="../pdfs/curso/CP2B_Cadeia_2B.pdf" target="_blank">Abrir</a>
+          <button class="btn btn-ghost" data-pdf-embed="../pdfs/curso/CP2B_Cadeia_2B.pdf">Visualizar</button>
+        </div>
+      </div>
+
+      <!-- Small: lazy embed -->
+      <div class="pdf-card card visible">
+        <div class="pdf-icon">PDF</div>
+        <div class="pdf-meta">
+          <div class="pdf-title">Problema na Cadeia de Produção</div>
+          <div class="pdf-filename">PROBLEMA_LOCALIZADO_NA_CADEIA_DE_PRODUCAO.pdf</div>
+          <div class="pdf-size">39 KB</div>
+        </div>
+        <div class="pdf-actions">
+          <a class="btn btn-primary" href="../pdfs/curso/PROBLEMA_LOCALIZADO_NA_CADEIA_DE_PRODUCAO.pdf" target="_blank">Abrir</a>
+          <button class="btn btn-ghost" data-pdf-embed="../pdfs/curso/PROBLEMA_LOCALIZADO_NA_CADEIA_DE_PRODUCAO.pdf">Visualizar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- LINK TO GROUPS -->
+  <div class="content-block">
+    <div class="mono" style="margin-bottom:16px;">Resultado do Dia 2</div>
+    <h2>17 problemas <em>identificados</em></h2>
+    <p>
+      Ao final do Dia 2, cada participante havia elaborado sua própria proposta de problema no Miro — exportada e disponível para consulta. Acesse a página dos grupos para ver todos os boards.
+    </p>
+    <a href="grupos.html" class="btn btn-primary" style="margin-top:8px;">Ver todos os Miro Boards →</a>
+  </div>
+
+  <!-- NAV BETWEEN DAYS -->
+  <div style="display:flex; justify-content:space-between; align-items:center; padding:32px 0 80px; border-top:1px solid var(--border);">
+    <a href="dia1.html" class="btn btn-ghost">← Dia 1: Diagnóstico</a>
+    <a href="grupos.html" class="btn btn-outline">Ver os Grupos →</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="inner">
+      <div class="footer-brand">FLOW</div>
+      <div class="footer-meta">
+        Curso de Empreendedorismo · Karina<br>
+        CP2B · Dia 2 de 2
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/flow.js"></script>
+</body>
+</html>
